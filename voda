@@ -1,0 +1,3275 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Акция: Незамерзайка по 170₽/шт при покупке от 10 шт</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* ========== ОСНОВНЫЕ СТИЛИ ========== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            color: #333;
+            line-height: 1.6;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0, 0, 150, 0.1);
+            overflow: hidden;
+        }
+        
+        /* ========== ШАПКА ========== */
+        .header {
+            background: linear-gradient(45deg, #1e40af, #3b82f6);
+            color: white;
+            padding: 30px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .header::before {
+            content: '';
+            position: absolute;
+            top: -50px;
+            right: -50px;
+            width: 200px;
+            height: 200px;
+            background: #FDB93A;
+            border-radius: 50%;
+            opacity: 0.15;
+        }
+        
+        .header-content {
+            position: relative;
+            z-index: 1;
+        }
+        
+        .header h1 {
+            font-size: 2rem;
+            margin-bottom: 10px;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+        }
+        
+        .header p {
+            font-size: 1.1rem;
+            opacity: 0.95;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .accent {
+            color: #FDB93A;
+            font-weight: 700;
+        }
+        
+        /* ========== БЛОК ЦЕН ========== */
+        .price-section {
+            background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+            border-radius: 18px;
+            padding: 30px;
+            margin: 25px;
+            text-align: center;
+            border: 3px solid #3b82f6;
+            position: relative;
+            box-shadow: 0 10px 25px rgba(37, 99, 235, 0.15);
+        }
+        
+        .price-section::after {
+            content: '🔥 ГОРЯЧАЯ АКЦИЯ 🔥';
+            position: absolute;
+            top: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #FDB93A;
+            color: #1f2937;
+            padding: 8px 20px;
+            border-radius: 30px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            box-shadow: 0 4px 12px rgba(253, 185, 58, 0.3);
+        }
+        
+        .price-comparison {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 40px;
+            margin: 20px 0;
+            flex-wrap: wrap;
+        }
+        
+        .old-price {
+            color: #6b7280;
+            text-decoration: line-through;
+            font-size: 1.8rem;
+            position: relative;
+        }
+        
+        .old-price::after {
+            content: '';
+            position: absolute;
+            bottom: 45%;
+            left: -10%;
+            width: 120%;
+            height: 3px;
+            background: #ef4444;
+            transform: rotate(-5deg);
+        }
+        
+        .new-price {
+            color: #10b981;
+            font-size: 2.8rem;
+            font-weight: 800;
+            text-shadow: 0 2px 8px rgba(16, 185, 129, 0.2);
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        
+        /* ========== СЧЕТЧИК ========== */
+        .counter-section {
+            background: white;
+            border-radius: 18px;
+            padding: 25px;
+            margin: 0 25px 25px;
+            border: 2px solid #e2e8f0;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.05);
+        }
+        
+        .section-title {
+            color: #1e40af;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.3rem;
+        }
+        
+        .counter-controls {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 25px;
+            margin: 25px 0;
+        }
+        
+        .btn-counter {
+            width: 60px;
+            height: 60px;
+            border: none;
+            background: linear-gradient(45deg, #3b82f6, #2563eb);
+            color: white;
+            border-radius: 12px;
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 6px 12px rgba(37, 99, 235, 0.2);
+        }
+        
+        .btn-counter:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 10px 20px rgba(37, 99, 235, 0.3);
+        }
+        
+        #quantity {
+            width: 90px;
+            height: 70px;
+            text-align: center;
+            font-size: 2rem;
+            font-weight: 800;
+            border: 3px solid #3b82f6;
+            border-radius: 12px;
+            background: #f8fafc;
+            color: #1e40af;
+        }
+        
+        .total-display {
+            text-align: center;
+            margin: 25px 0;
+            padding: 20px;
+            background: linear-gradient(45deg, #f8fafc, #f0f9ff);
+            border-radius: 15px;
+            border: 2px solid #3b82f6;
+        }
+        
+        .total-display p {
+            font-size: 1.4rem;
+            margin: 10px 0;
+        }
+        
+        #total-bottles {
+            font-weight: 800;
+            color: #1e40af;
+            font-size: 1.8rem;
+        }
+        
+        #total-price {
+            font-weight: 800;
+            color: #10b981;
+            font-size: 2rem;
+        }
+        
+        /* ========== СПОСОБЫ ОПЛАТЫ ========== */
+        .payment-section {
+            background: white;
+            border-radius: 18px;
+            padding: 25px;
+            margin: 0 25px 25px;
+            border: 2px solid #e2e8f0;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.05);
+        }
+        
+        .payment-options {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .payment-card {
+            background: #f8fafc;
+            border: 2px solid #d1d5db;
+            border-radius: 15px;
+            padding: 25px;
+            cursor: pointer;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .payment-card:hover {
+            transform: translateY(-5px);
+            border-color: #3b82f6;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+        
+        .payment-card.selected {
+            border-color: #FDB93A;
+            background: #fff8e1;
+            box-shadow: 0 0 0 4px rgba(253, 185, 58, 0.15);
+        }
+        
+        .payment-icon {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            height: 60px;
+        }
+        
+        .payment-card.card .payment-icon {
+            color: #3b82f6;
+        }
+        
+        .payment-card.cash .payment-icon {
+            color: #10b981;
+        }
+        
+        .payment-card h4 {
+            color: #1f2937;
+            margin-bottom: 10px;
+            font-size: 1.3rem;
+        }
+        
+        .payment-card p {
+            color: #6b7280;
+            font-size: 0.95rem;
+        }
+        
+        .payment-instructions {
+            background: linear-gradient(45deg, #f0f9ff, #e0f2fe);
+            border-radius: 15px;
+            padding: 25px;
+            margin-top: 25px;
+            border: 2px solid #3b82f6;
+            display: none;
+            animation: fadeIn 0.5s;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .payment-instructions.cash {
+            background: linear-gradient(45deg, #f0fdf4, #dcfce7);
+            border-color: #10b981;
+        }
+        
+        .instructions-content {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .steps {
+            display: flex;
+            gap: 20px;
+            margin: 25px 0;
+            flex-wrap: wrap;
+        }
+        
+        .step {
+            flex: 1;
+            min-width: 150px;
+            text-align: center;
+            padding: 20px;
+            background: white;
+            border-radius: 12px;
+            border: 2px solid #e5e7eb;
+        }
+        
+        .step-number {
+            width: 40px;
+            height: 40px;
+            background: #3b82f6;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            margin: 0 auto 15px;
+        }
+        
+        .cash-steps .step-number {
+            background: #10b981;
+        }
+        
+        .qr-container {
+            text-align: center;
+            padding: 25px;
+            background: white;
+            border-radius: 15px;
+            border: 2px dashed #d1d5db;
+            margin: 25px 0;
+        }
+        
+        #qrcode canvas {
+            border: 1px solid #e5e7eb;
+            padding: 10px;
+            background: white;
+            border-radius: 10px;
+        }
+        
+        /* ========== ФОРМА ========== */
+        .form-section {
+            background: white;
+            border-radius: 18px;
+            padding: 25px;
+            margin: 0 25px 25px;
+            border: 2px solid #e2e8f0;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.05);
+        }
+        
+        .form-group {
+            margin-bottom: 25px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: 600;
+            color: #4b5563;
+            font-size: 1.1rem;
+        }
+        
+        .form-group input {
+            width: 100%;
+            padding: 18px;
+            border: 2px solid #d1d5db;
+            border-radius: 12px;
+            font-size: 1rem;
+            transition: all 0.3s;
+            background: #f9fafb;
+        }
+        
+        .form-group input:focus {
+            outline: none;
+            border-color: #FDB93A;
+            background: white;
+            box-shadow: 0 0 0 4px rgba(253, 185, 58, 0.15);
+        }
+        
+        /* ========== КНОПКИ ========== */
+        .btn-buy {
+            width: 100%;
+            padding: 22px;
+            background: linear-gradient(45deg, #FDB93A, #ff9a00);
+            color: #1f2937;
+            border: none;
+            border-radius: 15px;
+            font-size: 1.4rem;
+            font-weight: 800;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin: 15px 0;
+            box-shadow: 0 8px 20px rgba(253, 185, 58, 0.3);
+            letter-spacing: 0.5px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .btn-buy::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(
+                to right,
+                rgba(255, 255, 255, 0) 0%,
+                rgba(255, 255, 255, 0.1) 50%,
+                rgba(255, 255, 255, 0) 100%
+            );
+            transform: rotate(30deg);
+            transition: transform 0.6s;
+        }
+        
+        .btn-buy:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(253, 185, 58, 0.4);
+        }
+        
+        .btn-buy:hover::after {
+            transform: rotate(30deg) translateX(100%);
+        }
+        
+        .btn-check {
+            width: 100%;
+            padding: 18px;
+            background: linear-gradient(45deg, #8b5cf6, #7c3aed);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 1.2rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 20px;
+            box-shadow: 0 6px 15px rgba(139, 92, 246, 0.3);
+        }
+        
+        .btn-check:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(139, 92, 246, 0.4);
+        }
+        
+        /* ========== ПРОВЕРКА БАЛАНСА ========== */
+        .check-section {
+            background: white;
+            border-radius: 18px;
+            padding: 25px;
+            margin: 25px;
+            border-left: 5px solid #8b5cf6;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.05);
+        }
+        
+        .check-inputs {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        
+        .check-inputs input {
+            flex: 1;
+            padding: 18px;
+            border: 2px solid #d1d5db;
+            border-radius: 12px;
+            font-size: 1rem;
+            background: #f9fafb;
+        }
+        
+        .check-inputs input:focus {
+            border-color: #8b5cf6;
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.1);
+        }
+        
+        #balance-result {
+            padding: 25px;
+            background: linear-gradient(45deg, #f0f9ff, #e0f2fe);
+            border-radius: 15px;
+            border: 2px solid #3b82f6;
+            text-align: center;
+            min-height: 100px;
+            margin-top: 20px;
+            animation: fadeIn 0.5s;
+        }
+        
+        /* ========== ИНФО КАРТОЧКИ ========== */
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            margin: 25px;
+        }
+        
+        .info-card {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s;
+            border-top: 4px solid #FDB93A;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .info-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(45deg, #FDB93A, #ff9a00);
+        }
+        
+        .info-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.12);
+        }
+        
+        .info-card i {
+            font-size: 2.5rem;
+            color: #3b82f6;
+            margin-bottom: 20px;
+        }
+        
+        .info-card h3 {
+            color: #1e40af;
+            margin-bottom: 15px;
+            font-size: 1.3rem;
+        }
+        
+        .progress-container {
+            margin-top: 20px;
+        }
+        
+        .progress-label {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 12px;
+            font-weight: 600;
+            color: #4b5563;
+        }
+        
+        .progress-bar {
+            height: 12px;
+            background: #e5e7eb;
+            border-radius: 6px;
+            overflow: hidden;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(45deg, #FDB93A, #3b82f6);
+            width: 30%;
+            transition: width 1s ease-in-out;
+        }
+        
+        /* ========== ВАЖНАЯ ИНФОРМАЦИЯ ========== */
+        .important-info {
+            background: linear-gradient(45deg, #fffbeb, #fef3c7);
+            border-radius: 15px;
+            padding: 25px;
+            margin: 25px;
+            border-left: 5px solid #FDB93A;
+        }
+        
+        .important-info h3 {
+            color: #92400e;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .important-info ul {
+            padding-left: 20px;
+            color: #92400e;
+        }
+        
+        .important-info li {
+            margin-bottom: 12px;
+            position: relative;
+            padding-left: 10px;
+        }
+        
+        .important-info li::before {
+            content: '•';
+            color: #FDB93A;
+            font-weight: bold;
+            position: absolute;
+            left: -10px;
+        }
+        
+        /* ========== ПОДВАЛ ========== */
+        .footer {
+            background: linear-gradient(45deg, #1f2937, #111827);
+            color: #9ca3af;
+            padding: 35px;
+            text-align: center;
+            margin-top: 30px;
+            border-top: 4px solid #FDB93A;
+        }
+        
+        .footer strong {
+            color: #FDB93A;
+            font-size: 1.2rem;
+        }
+        
+        .footer p {
+            margin: 10px 0;
+        }
+        
+        /* ========== ТАБЛИЦЫ (ИСПРАВЛЕННЫЕ) ========== */
+        .admin-table-container {
+            max-width: 100%;
+            overflow-x: auto;
+            margin: 15px 0;
+            border-radius: 10px;
+            border: 1px solid #374151;
+        }
+        
+        .admin-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 11px;
+            min-width: 600px;
+        }
+        
+        .admin-table th {
+            background: linear-gradient(45deg, #4b5563, #374151);
+            color: white;
+            padding: 10px 8px;
+            text-align: left;
+            border: 1px solid #4b5563;
+            white-space: nowrap;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+        
+        .admin-table td {
+            padding: 8px;
+            border: 1px solid #4b5563;
+            color: #9ca3af;
+            vertical-align: top;
+            max-width: 150px;
+            word-break: break-word;
+        }
+        
+        .admin-table tr:nth-child(even) {
+            background: rgba(55, 65, 81, 0.3);
+        }
+        
+        .admin-table tr:hover {
+            background: rgba(253, 185, 58, 0.1);
+        }
+        
+        .status-active {
+            color: #10b981;
+            font-weight: 600;
+        }
+        
+        .status-pending {
+            color: #FDB93A;
+            font-weight: 600;
+        }
+        
+        .status-inactive {
+            color: #ef4444;
+            font-weight: 600;
+        }
+        
+        .payment-cash {
+            color: #10b981;
+            font-weight: 600;
+        }
+        
+        .payment-card {
+            color: #3b82f6;
+            font-weight: 600;
+        }
+        
+        /* ========== АНИМАЦИИ ========== */
+        .pulse {
+            animation: pulse 2s infinite;
+        }
+        
+        /* ========== АДАПТИВНОСТЬ ========== */
+        @media (max-width: 768px) {
+            body {
+                padding: 10px;
+            }
+            
+            .container {
+                border-radius: 15px;
+            }
+            
+            .header {
+                padding: 25px 20px;
+            }
+            
+            .header h1 {
+                font-size: 1.6rem;
+            }
+            
+            .price-comparison {
+                flex-direction: column;
+                gap: 20px;
+            }
+            
+            .counter-controls {
+                gap: 15px;
+            }
+            
+            .btn-counter {
+                width: 50px;
+                height: 50px;
+            }
+            
+            #quantity {
+                width: 70px;
+                height: 50px;
+                font-size: 1.5rem;
+            }
+            
+            .payment-options {
+                grid-template-columns: 1fr;
+            }
+            
+            .check-inputs {
+                flex-direction: column;
+            }
+            
+            .steps {
+                flex-direction: column;
+            }
+            
+            .info-grid {
+                grid-template-columns: 1fr;
+                margin: 15px;
+            }
+            
+            .price-section,
+            .counter-section,
+            .payment-section,
+            .form-section,
+            .check-section,
+            .important-info {
+                margin: 15px;
+            }
+            
+            .admin-table {
+                font-size: 10px;
+                min-width: 500px;
+            }
+            
+            .admin-table th,
+            .admin-table td {
+                padding: 6px 4px;
+            }
+        }
+        
+        /* ========== УВЕДОМЛЕНИЯ ========== */
+        .notification {
+            position: fixed;
+            top: 25px;
+            right: 25px;
+            padding: 20px 30px;
+            background: #10b981;
+            color: white;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(16, 185, 129, 0.3);
+            z-index: 1000;
+            display: none;
+            animation: slideIn 0.3s;
+            max-width: 400px;
+            font-weight: 500;
+        }
+        
+        @keyframes slideIn {
+            from { transform: translateX(100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+        
+        .notification.error {
+            background: #ef4444;
+            box-shadow: 0 10px 25px rgba(239, 68, 68, 0.3);
+        }
+        
+        .notification.warning {
+            background: #FDB93A;
+            color: #1f2937;
+            box-shadow: 0 10px 25px rgba(253, 185, 58, 0.3);
+        }
+        
+        /* ========== АДМИН-ПАНЕЛЬ ========== */
+        .admin-toggle {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(45deg, #FDB93A, #ff9a00);
+            color: #1f2937;
+            border: none;
+            border-radius: 50%;
+            font-size: 24px;
+            cursor: pointer;
+            z-index: 10000;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s;
+            display: none;
+        }
+        
+        .admin-toggle:hover {
+            transform: scale(1.1) rotate(90deg);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.3);
+        }
+        
+        .admin-panel {
+            position: fixed;
+            bottom: 100px;
+            right: 25px;
+            background: rgba(31, 41, 55, 0.97);
+            color: white;
+            padding: 20px;
+            border-radius: 15px;
+            z-index: 9999;
+            font-size: 13px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+            border: 2px solid #FDB93A;
+            display: none;
+            max-width: 90vw;
+            width: 800px;
+            max-height: 80vh;
+            overflow-y: auto;
+            backdrop-filter: blur(10px);
+        }
+        
+        .admin-panel h4 {
+            color: #FDB93A;
+            margin-bottom: 15px;
+            border-bottom: 1px solid #4b5563;
+            padding-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .admin-btn {
+            background: linear-gradient(45deg, #4b5563, #374151);
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 8px;
+            margin: 5px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+            font-size: 12px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .admin-btn:hover {
+            background: linear-gradient(45deg, #FDB93A, #ff9a00);
+            color: #1f2937;
+            transform: translateY(-2px);
+        }
+        
+        .admin-btn.danger {
+            background: linear-gradient(45deg, #ef4444, #dc2626);
+        }
+        
+        .admin-btn.success {
+            background: linear-gradient(45deg, #10b981, #059669);
+        }
+        
+        .admin-btn.primary {
+            background: linear-gradient(45deg, #3b82f6, #2563eb);
+        }
+        
+        .admin-btn.warning {
+            background: linear-gradient(45deg, #f59e0b, #d97706);
+        }
+        
+        .admin-btn.small {
+            padding: 5px 10px;
+            font-size: 11px;
+        }
+        
+        .admin-input {
+            width: 100%;
+            padding: 10px;
+            margin: 8px 0;
+            border: 1px solid #4b5563;
+            border-radius: 8px;
+            background: #374151;
+            color: white;
+            font-size: 12px;
+        }
+        
+        .admin-input:focus {
+            outline: none;
+            border-color: #FDB93A;
+            box-shadow: 0 0 0 2px rgba(253, 185, 58, 0.2);
+        }
+        
+        /* ========== ВКЛАДКИ АДМИН-ПАНЕЛИ ========== */
+        .admin-tabs {
+            display: flex;
+            gap: 5px;
+            margin-bottom: 15px;
+            border-bottom: 1px solid #4b5563;
+            padding-bottom: 5px;
+            flex-wrap: wrap;
+        }
+        
+        .admin-tab {
+            background: #374151;
+            border: none;
+            color: #9ca3af;
+            padding: 8px 15px;
+            border-radius: 6px 6px 0 0;
+            cursor: pointer;
+            font-size: 12px;
+            transition: all 0.3s;
+        }
+        
+        .admin-tab:hover {
+            background: #4b5563;
+            color: white;
+        }
+        
+        .admin-tab.active {
+            background: #FDB93A;
+            color: #1f2937;
+            font-weight: 600;
+        }
+        
+        .admin-tab-content {
+            display: none;
+        }
+        
+        .admin-tab-content.active {
+            display: block;
+        }
+        
+        /* ========== GOOGLE SHEETS НАСТРОЙКИ ========== */
+        .sheets-config {
+            background: rgba(254, 243, 199, 0.95);
+            border-radius: 15px;
+            padding: 25px;
+            margin: 25px;
+            border: 3px solid #FDB93A;
+            display: none;
+            animation: fadeIn 0.5s;
+        }
+        
+        .sheets-config h4 {
+            color: #92400e;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .config-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+        }
+        
+        .config-item {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            border: 2px solid #fbbf24;
+        }
+        
+        .config-item h5 {
+            color: #92400e;
+            margin-bottom: 10px;
+            font-size: 1rem;
+        }
+        
+        .config-item p {
+            color: #6b7280;
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+        }
+        
+        .config-help {
+            background: #f8fafc;
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 20px;
+            border-left: 4px solid #3b82f6;
+        }
+        
+        .config-help ul {
+            padding-left: 20px;
+            color: #4b5563;
+        }
+        
+        .config-help li {
+            margin-bottom: 8px;
+            font-size: 0.9rem;
+        }
+        
+        /* ========== СЕКРЕТНЫЙ ВХОД В АДМИНКУ ========== */
+        .secret-admin-area {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 50px;
+            height: 50px;
+            cursor: pointer;
+            z-index: 10001;
+            opacity: 0;
+        }
+        
+        .secret-admin-area:hover {
+            opacity: 0.1;
+            background: rgba(253, 185, 58, 0.1);
+        }
+        
+        /* ========== МОДАЛЬНОЕ ОКНО ВХОДА ========== */
+        .admin-login-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 20000;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .admin-login-box {
+            background: linear-gradient(45deg, #1f2937, #111827);
+            padding: 40px;
+            border-radius: 20px;
+            width: 90%;
+            max-width: 400px;
+            border: 3px solid #FDB93A;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+            animation: fadeIn 0.5s;
+        }
+        
+        .admin-login-box h3 {
+            color: #FDB93A;
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 1.5rem;
+        }
+        
+        .admin-login-input {
+            width: 100%;
+            padding: 15px;
+            margin: 10px 0;
+            border: 2px solid #374151;
+            border-radius: 10px;
+            background: #374151;
+            color: white;
+            font-size: 1rem;
+        }
+        
+        .admin-login-input:focus {
+            border-color: #FDB93A;
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(253, 185, 58, 0.2);
+        }
+        
+        .admin-login-btn {
+            width: 100%;
+            padding: 15px;
+            margin-top: 20px;
+            background: linear-gradient(45deg, #FDB93A, #ff9a00);
+            color: #1f2937;
+            border: none;
+            border-radius: 10px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .admin-login-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(253, 185, 58, 0.4);
+        }
+        
+        .admin-login-error {
+            color: #ef4444;
+            text-align: center;
+            margin-top: 10px;
+            font-size: 0.9rem;
+            display: none;
+        }
+        
+        .admin-login-message {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: #10b981;
+            color: white;
+            padding: 15px 25px;
+            border-radius: 10px;
+            box-shadow: 0 10px 25px rgba(16, 185, 129, 0.3);
+            z-index: 10000;
+            display: none;
+            animation: slideIn 0.3s;
+        }
+        
+        /* ========== GOOGLE SHEETS СТАТУС ========== */
+        .sheets-status {
+            position: fixed;
+            bottom: 25px;
+            right: 100px;
+            background: #374151;
+            color: white;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 12px;
+            z-index: 9999;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            opacity: 0.9;
+            transition: opacity 0.3s;
+        }
+        
+        .sheets-status:hover {
+            opacity: 1;
+        }
+        
+        .sheets-status.connected {
+            background: #10b981;
+        }
+        
+        .sheets-status.disconnected {
+            background: #ef4444;
+        }
+        
+        .sheets-status.pending {
+            background: #f59e0b;
+        }
+        
+        .sync-btn {
+            background: transparent;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            color: white;
+            border-radius: 5px;
+            padding: 3px 8px;
+            font-size: 11px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .sync-btn:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+        
+        /* ========== АДАПТИВНОСТЬ ========== */
+        @media (max-width: 768px) {
+            .sheets-status {
+                bottom: 25px;
+                right: 25px;
+                left: 25px;
+                justify-content: space-between;
+            }
+            
+            .admin-panel {
+                bottom: 150px;
+                right: 15px;
+                left: 15px;
+                width: auto;
+                max-height: 70vh;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- ШАПКА -->
+        <div class="header">
+            <div class="header-content">
+                <h1><i class="fas fa-snowflake"></i> АКЦИЯ! Незамерзайка по <span class="accent">170₽</span> за бутылку</h1>
+                <p>При покупке от 10 штук. Берите сейчас, забирайте постепенно из магазина!</p>
+            </div>
+        </div>
+        
+        <!-- БЛОК ЦЕН -->
+        <div class="price-section">
+            <div class="price-comparison">
+                <div class="old-price">
+                    <div style="font-size: 0.9rem; margin-bottom: 5px;">Обычная цена:</div>
+                    250₽
+                </div>
+                <div class="new-price pulse">
+                    <div style="font-size: 1rem; margin-bottom: 5px;">Акционная цена:</div>
+                    170₽
+                </div>
+            </div>
+            <p style="margin-top: 20px; color: #4b5563;">
+                <i class="fas fa-box"></i> 1 пакет = 10 бутылок = <strong class="accent">1 700₽</strong>
+            </p>
+        </div>
+        
+        <!-- СЧЕТЧИК -->
+        <div class="counter-section">
+            <h3 class="section-title">
+                <i class="fas fa-calculator"></i> Выберите количество пакетов
+            </h3>
+            
+            <div class="counter-controls">
+                <button id="decrease" class="btn-counter"><i class="fas fa-minus"></i></button>
+                <input type="number" id="quantity" value="1" min="1" max="10" readonly>
+                <button id="increase" class="btn-counter"><i class="fas fa-plus"></i></button>
+            </div>
+            
+            <div class="total-display">
+                <p>Итого бутылок: <span id="total-bottles">10</span> шт</p>
+                <p>Сумма к оплате: <span id="total-price">1 700</span>₽</p>
+            </div>
+        </div>
+        
+        <!-- ВЫБОР СПОСОБА ОПЛАТЫ -->
+        <div class="payment-section">
+            <h3 class="section-title">
+                <i class="fas fa-credit-card"></i> Выберите способ оплаты
+            </h3>
+            
+            <div class="payment-options">
+                <div class="payment-card card" onclick="selectPayment('card')">
+                    <div class="payment-icon">
+                        <i class="fas fa-credit-card"></i>
+                    </div>
+                    <h4>Онлайн картой</h4>
+                    <p>Оплатите сейчас и получите доступ к балансу сразу</p>
+                    <div style="margin-top: 15px; padding: 10px; background: rgba(59, 130, 246, 0.1); border-radius: 8px;">
+                        <small><i class="fas fa-bolt"></i> Моментальная активация</small>
+                    </div>
+                </div>
+                
+                <div class="payment-card cash" onclick="selectPayment('cash')">
+                    <div class="payment-icon">
+                        <i class="fas fa-money-bill-wave"></i>
+                    </div>
+                    <h4>Наличными в магазине</h4>
+                    <p>Оплатите при получении товара</p>
+                    <div style="margin-top: 15px; padding: 10px; background: rgba(16, 185, 129, 0.1); border-radius: 8px;">
+                        <small><i class="fas fa-store"></i> Оплата при получении</small>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- ИНСТРУКЦИЯ ДЛЯ КАРТЫ -->
+            <div class="payment-instructions" id="cardInstructions">
+                <div class="instructions-content">
+                    <h4 style="color: #1e40af; margin-bottom: 20px;">
+                        <i class="fas fa-lock"></i> Безопасная оплата картой
+                    </h4>
+                    
+                    <div class="qr-container">
+                        <p><strong>Отсканируйте QR-код для оплаты</strong></p>
+                        <div id="qrcode"></div>
+                        <p style="color: #6b7280; margin-top: 15px; font-size: 0.9rem;">
+                            Или используйте ссылку для перехода к оплате
+                        </p>
+                    </div>
+                    
+                    <div class="steps">
+                        <div class="step">
+                            <div class="step-number">1</div>
+                            <p>Заполните форму</p>
+                        </div>
+                        <div class="step">
+                            <div class="step-number">2</div>
+                            <p>Отсканируйте QR-код</p>
+                        </div>
+                        <div class="step">
+                            <div class="step-number">3</div>
+                            <p>Оплатите картой</p>
+                        </div>
+                        <div class="step">
+                            <div class="step-number">4</div>
+                            <p>Получите доступ</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- ИНСТРУКЦИЯ ДЛЯ НАЛИЧНЫХ -->
+            <div class="payment-instructions cash" id="cashInstructions">
+                <div class="instructions-content">
+                    <h4 style="color: #065f46; margin-bottom: 20px;">
+                        <i class="fas fa-store"></i> Оплата наличными в магазине
+                    </h4>
+                    
+                    <div style="background: white; padding: 20px; border-radius: 12px; margin-bottom: 20px;">
+                        <p><strong>Как это работает:</strong></p>
+                        <p>1. Вы создаете заказ онлайн и получаете номер</p>
+                        <p>2. Приходите в магазин с номером заказа</p>
+                        <p>3. Оплачиваете наличными на кассе</p>
+                        <p>4. Мы активируем ваш заказ</p>
+                        <p>5. Получаете товар сразу или забираете частями</p>
+                    </div>
+                    
+                    <div class="steps cash-steps">
+                        <div class="step">
+                            <div class="step-number">1</div>
+                            <p>Создайте заказ</p>
+                        </div>
+                        <div class="step">
+                            <div class="step-number">2</div>
+                            <p>Придите в магазин</p>
+                        </div>
+                        <div class="step">
+                            <div class="step-number">3</div>
+                            <p>Оплатите на кассе</p>
+                        </div>
+                        <div class="step">
+                            <div class="step-number">4</div>
+                            <p>Мы активируем</p>
+                        </div>
+                    </div>
+                    
+                    <div style="background: #f0fdf4; padding: 15px; border-radius: 10px; margin-top: 20px; border: 2px solid #10b981;">
+                        <p><strong><i class="fas fa-map-marker-alt"></i> Адрес магазина:</strong></p>
+                        <p>г. Москва, ул. Автомобильная, 12</p>
+                        <p><strong>Часы работы:</strong> 9:00-20:00 (без выходных)</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- ФОРМА ЗАКАЗА -->
+        <div class="form-section">
+            <h3 class="section-title">
+                <i class="fas fa-user-edit"></i> Ваши данные для доступа
+            </h3>
+            
+            <div class="form-group">
+                <label for="name"><i class="fas fa-user"></i> ФИО *</label>
+                <input type="text" id="name" placeholder="Иванов Иван Иванович" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="phone"><i class="fas fa-phone"></i> Телефон *</label>
+                <input type="tel" id="phone" placeholder="+7 (999) 123-45-67" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="email"><i class="fas fa-envelope"></i> Email (для уведомлений)</label>
+                <input type="email" id="email" placeholder="ivanov@example.com">
+            </div>
+            
+            <button id="buy-btn" class="btn-buy">
+                <i class="fas fa-shopping-cart"></i> ПЕРЕЙТИ К ОФОРМЛЕНИЮ
+            </button>
+            
+            <p style="text-align: center; color: #6b7280; font-size: 0.9rem; margin-top: 20px;">
+                <i class="fas fa-shield-alt"></i> Ваши данные защищены и не передаются третьим лицам
+            </p>
+        </div>
+        
+        <!-- ПРОВЕРКА БАЛАНСА -->
+        <div class="check-section">
+            <h3 class="section-title">
+                <i class="fas fa-search"></i> Проверить остаток
+            </h3>
+            <p style="margin-bottom: 20px; color: #4b5563;">
+                Уже покупали? Введите ваш телефон чтобы проверить баланс
+            </p>
+            
+            <div class="check-inputs">
+                <input type="text" id="order-phone" placeholder="Введите ваш телефон +7 (999) 123-45-67">
+            </div>
+            
+            <button id="check-btn" class="btn-check">
+                <i class="fas fa-chart-line"></i> Проверить баланс
+            </button>
+            
+            <div id="balance-result">
+                <!-- Здесь появится результат -->
+            </div>
+        </div>
+        
+        <!-- ИНФОРМАЦИОННЫЕ КАРТОЧКИ -->
+        <div class="info-grid">
+            <div class="info-card">
+                <i class="fas fa-chart-bar"></i>
+                <h3>Статистика акции</h3>
+                <p>Продано пакетов: <strong id="sold-packages">0</strong>/100</p>
+                <div class="progress-container">
+                    <div class="progress-label">
+                        <span>Прогресс продаж</span>
+                        <span id="progress-percent">0%</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="progress-fill"></div>
+                    </div>
+                </div>
+                <p style="margin-top: 15px; font-size: 0.9rem;">
+                    Осталось пакетов: <span id="remaining-packages">100</span>
+                </p>
+            </div>
+            
+            <div class="info-card">
+                <i class="fas fa-store"></i>
+                <h3>Адрес магазина</h3>
+                <p><strong>г. Москва, ул. Автомобильная, 12</strong></p>
+                <p style="margin-top: 10px;">
+                    <strong>Часы работы:</strong><br>
+                    Пн-Пт: 9:00-20:00<br>
+                    Сб-Вс: 10:00-18:00
+                </p>
+                <p style="margin-top: 10px; color: #3b82f6;">
+                    <i class="fas fa-phone"></i> +7 (999) 123-45-67
+                </p>
+            </div>
+            
+            <div class="info-card">
+                <i class="fas fa-question-circle"></i>
+                <h3>Как это работает</h3>
+                <p>1. Покупаете пакет онлайн</p>
+                <p>2. Получаете номер заказа</p>
+                <p>3. Мы активируем после оплаты</p>
+                <p>4. Забираете в магазине</p>
+                <p style="margin-top: 15px; color: #10b981;">
+                    <i class="fas fa-check-circle"></i> Баланс не сгорает
+                </p>
+            </div>
+        </div>
+        
+        <!-- ВАЖНАЯ ИНФОРМАЦИЯ -->
+        <div class="important-info">
+            <h3>
+                <i class="fas fa-exclamation-triangle"></i> Важная информация
+            </h3>
+            <ul>
+                <li>1 пакет = 10 бутылок незамерзайки по 0.5л</li>
+                <li>Акция действует до 31 марта 2024 года</li>
+                <li>Баланс действителен до конца зимнего сезона</li>
+                <li>При получении называйте номер телефона</li>
+                <li>Заказ активируется после подтверждения оплата</li>
+                <li>Товар хранится в магазине до полного использования</li>
+            </ul>
+        </div>
+        
+        <!-- ПОДВАЛ -->
+        <div class="footer">
+            <p><strong>АВТОМАГАЗИН "АВТОДРАЙВ"</strong></p>
+            <p>Специальная акция на незамерзающую жидкость</p>
+            <p><i class="fas fa-phone"></i> +7 (999) 123-45-67 | <i class="fas fa-envelope"></i> info@avtodrive.ru</p>
+            <p style="margin-top: 20px; font-size: 0.9rem;">
+                &copy; 2024 Все права защищены. Условия акции могут изменяться.
+            </p>
+        </div>
+    </div>
+    
+    <!-- НАСТРОЙКИ GOOGLE SHEETS -->
+    <div class="sheets-config" id="sheetsConfig">
+        <h4>
+            <i class="fas fa-table"></i> Настройка Google Sheets
+        </h4>
+        <p style="color: #92400e; margin-bottom: 20px;">
+            Для работы на хостинге подключите Google Таблицу как базу данных
+        </p>
+        
+        <div class="config-grid">
+            <div class="config-item">
+                <h5>ID Google Таблицы</h5>
+                <p>Скопируйте ID из URL вашей таблицы</p>
+                <input type="text" id="sheetId" class="admin-input" placeholder="Например: 1A2B3C4D5E6F...">
+            </div>
+            
+            <div class="config-item">
+                <h5>URL Google Apps Script</h5>
+                <p>URL вашего веб-приложения</p>
+                <input type="text" id="scriptUrl" class="admin-input" placeholder="https://script.google.com/macros/s/.../exec">
+            </div>
+        </div>
+        
+        <div class="config-help">
+            <h5><i class="fas fa-question-circle"></i> Как получить:</h5>
+            <ul>
+                <li><strong>ID таблицы:</strong> docs.google.com/spreadsheets/d/<strong>ВАШ_ID</strong>/edit</li>
+                <li><strong>URL скрипта:</strong> В Google Apps Script → Развернуть → Веб-приложение</li>
+                <li>Включите "Доступ по ссылке" в таблице</li>
+                <li>Установите "Все" в доступе веб-приложения</li>
+            </ul>
+        </div>
+        
+        <div style="display: flex; gap: 10px; margin-top: 20px;">
+            <button onclick="saveSheetsConfig()" class="admin-btn success">
+                <i class="fas fa-save"></i> Сохранить настройки
+            </button>
+            <button onclick="testConnection()" class="admin-btn primary">
+                <i class="fas fa-wifi"></i> Проверить подключение
+            </button>
+            <button onclick="toggleSheetsConfig()" class="admin-btn">
+                <i class="fas fa-times"></i> Закрыть
+            </button>
+        </div>
+        
+        <div id="connectionTestResult" style="margin-top: 20px; padding: 15px; border-radius: 8px; display: none;"></div>
+    </div>
+    
+    <!-- КНОПКА АДМИН-ПАНЕЛИ -->
+    <button class="admin-toggle" id="adminToggle">
+        <i class="fas fa-cog"></i>
+    </button>
+    
+    <!-- АДМИН-ПАНЕЛЬ -->
+    <div class="admin-panel" id="adminPanel">
+        <h4>
+            <i class="fas fa-lock"></i> Админ-панель
+        </h4>
+        
+        <!-- ВКЛАДКИ -->
+        <div class="admin-tabs">
+            <button class="admin-tab active" onclick="switchAdminTab('activation')">Активация</button>
+            <button class="admin-tab" onclick="switchAdminTab('clients')">Клиенты</button>
+            <button class="admin-tab" onclick="switchAdminTab('writeoff')">Списание</button>
+            <button class="admin-tab" onclick="switchAdminTab('stats')">Статистика</button>
+            <button class="admin-tab" onclick="switchAdminTab('settings')">Настройки</button>
+        </div>
+        
+        <!-- ВКЛАДКА АКТИВАЦИИ -->
+        <div id="activationTab" class="admin-tab-content active">
+            <h5><i class="fas fa-play-circle"></i> Ожидающие активации</h5>
+            <div class="admin-table-container">
+                <table class="admin-table" id="pendingOrdersTable">
+                    <thead>
+                        <tr>
+                            <th>Номер</th>
+                            <th>ФИО</th>
+                            <th>Телефон</th>
+                            <th>Пакетов</th>
+                            <th>Бутылок</th>
+                            <th>Сумма</th>
+                            <th>Оплата</th>
+                            <th>Дата</th>
+                            <th>Действия</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- Сюда будут добавляться заказы -->
+                    </tbody>
+                </table>
+            </div>
+            
+            <div style="margin-top: 15px;">
+                <button onclick="refreshPendingOrders()" class="admin-btn">
+                    <i class="fas fa-sync"></i> Обновить список
+                </button>
+                <button onclick="activateAllPaid()" class="admin-btn success">
+                    <i class="fas fa-check-double"></i> Активировать все оплаченные
+                </button>
+                <button onclick="syncWithGoogleSheets()" class="admin-btn primary">
+                    <i class="fas fa-sync-alt"></i> Синхронизировать
+                </button>
+            </div>
+            
+            <h5 style="margin-top: 20px;"><i class="fas fa-search"></i> Поиск заказа для активации</h5>
+            <div style="display: flex; gap: 10px; margin-top: 10px;">
+                <input type="text" id="searchOrderId" class="admin-input" placeholder="Номер заказа">
+                <input type="text" id="searchOrderPhone" class="admin-input" placeholder="Телефон">
+                <button onclick="searchOrderForActivation()" class="admin-btn">
+                    <i class="fas fa-search"></i> Найти
+                </button>
+            </div>
+            <div id="activationResult" style="margin-top: 10px;"></div>
+        </div>
+        
+        <!-- ВКЛАДКА КЛИЕНТОВ -->
+        <div id="clientsTab" class="admin-tab-content">
+            <h5><i class="fas fa-users"></i> Все клиенты</h5>
+            <div class="admin-table-container">
+                <table class="admin-table" id="allClientsTable">
+                    <thead>
+                        <tr>
+                            <th>Статус</th>
+                            <th>ФИО</th>
+                            <th>Телефон</th>
+                            <th>Заказ</th>
+                            <th>Куплено</th>
+                            <th>Остаток</th>
+                            <th>Оплата</th>
+                            <th>Дата</th>
+                            <th>Действия</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- Сюда будут добавляться клиенты -->
+                    </tbody>
+                </table>
+            </div>
+            
+            <div style="margin-top: 15px;">
+                <button onclick="refreshClientsTable()" class="admin-btn">
+                    <i class="fas fa-sync"></i> Обновить
+                </button>
+                <button onclick="exportClientsCSV()" class="admin-btn success">
+                    <i class="fas fa-file-export"></i> Экспорт в CSV
+                </button>
+                <button onclick="syncWithGoogleSheets()" class="admin-btn primary">
+                    <i class="fas fa-sync-alt"></i> Синхронизировать
+                </button>
+            </div>
+        </div>
+        
+        <!-- ВКЛАДКА СПИСАНИЯ -->
+        <div id="writeoffTab" class="admin-tab-content">
+            <h5><i class="fas fa-minus-circle"></i> Списание бутылок</h5>
+            <input type="text" id="adminPhone" class="admin-input" placeholder="Телефон клиента">
+            <input type="number" id="adminBottles" class="admin-input" placeholder="Сколько списать">
+            <button onclick="adminUseBottles()" class="admin-btn warning">
+                <i class="fas fa-check"></i> Списать
+            </button>
+            
+            <h5 style="margin-top: 20px;"><i class="fas fa-history"></i> История списаний</h5>
+            <div class="admin-table-container">
+                <table class="admin-table" id="writeoffHistoryTable">
+                    <thead>
+                        <tr>
+                            <th>Дата</th>
+                            <th>Клиент</th>
+                            <th>Телефон</th>
+                            <th>Списано</th>
+                            <th>Остаток</th>
+                            <th>Кто</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- Сюда будет добавляться история -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        
+        <!-- ВКЛАДКА СТАТИСТИКИ -->
+        <div id="statsTab" class="admin-tab-content">
+            <h5><i class="fas fa-chart-pie"></i> Статистика</h5>
+            <div id="adminStats" style="font-size: 12px; color: #9ca3af; margin-bottom: 20px;">
+                <!-- Статистика -->
+            </div>
+            
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 15px; margin: 20px 0;">
+                <div style="background: #374151; padding: 15px; border-radius: 10px; text-align: center;">
+                    <div style="font-size: 1.8rem; color: #FDB93A; font-weight: 700;" id="totalOrdersCount">0</div>
+                    <div style="font-size: 0.9rem;">Всего заказов</div>
+                </div>
+                <div style="background: #374151; padding: 15px; border-radius: 10px; text-align: center;">
+                    <div style="font-size: 1.8rem; color: #10b981; font-weight: 700;" id="activeClientsCount">0</div>
+                    <div style="font-size: 0.9rem;">Активных</div>
+                </div>
+                <div style="background: #374151; padding: 15px; border-radius: 10px; text-align: center;">
+                    <div style="font-size: 1.8rem; color: #f59e0b; font-weight: 700;" id="pendingClientsCount">0</div>
+                    <div style="font-size: 0.9rem;">Ожидают</div>
+                </div>
+                <div style="background: #374151; padding: 15px; border-radius: 10px; text-align: center;">
+                    <div style="font-size: 1.8rem; color: #3b82f6; font-weight: 700;" id="totalBottlesCount">0</div>
+                    <div style="font-size: 0.9rem;">Бутылок</div>
+                </div>
+            </div>
+            
+            <h5><i class="fas fa-money-bill-wave"></i> Финансы</h5>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 15px; margin: 20px 0;">
+                <div style="background: #10b981; padding: 15px; border-radius: 10px; text-align: center;">
+                    <div style="font-size: 1.5rem; color: white; font-weight: 700;" id="totalRevenue">0 ₽</div>
+                    <div style="font-size: 0.9rem; color: white;">Общая выручка</div>
+                </div>
+                <div style="background: #3b82f6; padding: 15px; border-radius: 10px; text-align: center;">
+                    <div style="font-size: 1.5rem; color: white; font-weight: 700;" id="cardRevenue">0 ₽</div>
+                    <div style="font-size: 0.9rem; color: white;">Картой</div>
+                </div>
+                <div style="background: #10b981; padding: 15px; border-radius: 10px; text-align: center;">
+                    <div style="font-size: 1.5rem; color: white; font-weight: 700;" id="cashRevenue">0 ₽</div>
+                    <div style="font-size: 0.9rem; color: white;">Наличными</div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- ВКЛАДКА НАСТРОЕК -->
+        <div id="settingsTab" class="admin-tab-content">
+            <button onclick="toggleSheetsConfig()" class="admin-btn primary">
+                <i class="fas fa-table"></i> Google Sheets
+            </button>
+            <button onclick="adminExportData()" class="admin-btn success">
+                <i class="fas fa-download"></i> Экспорт всех данных
+            </button>
+            <button onclick="adminResetData()" class="admin-btn danger">
+                <i class="fas fa-trash"></i> Сбросить все данные
+            </button>
+            <button onclick="syncWithGoogleSheets()" class="admin-btn">
+                <i class="fas fa-sync-alt"></i> Синхронизировать с Google Sheets
+            </button>
+            
+            <h5 style="margin-top: 20px;"><i class="fas fa-key"></i> Сменить пароль админки</h5>
+            <input type="password" id="newAdminPassword" class="admin-input" placeholder="Новый пароль">
+            <button onclick="changeAdminPassword()" class="admin-btn">
+                <i class="fas fa-save"></i> Сохранить пароль
+            </button>
+            
+            <h5 style="margin-top: 20px;"><i class="fas fa-cog"></i> Настройки акции</h5>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+                <input type="number" id="maxPackages" class="admin-input" placeholder="Макс пакетов" value="100">
+                <input type="number" id="packagePrice" class="admin-input" placeholder="Цена пакета" value="1700">
+            </div>
+            <button onclick="saveAuctionSettings()" class="admin-btn" style="margin-top: 10px;">
+                <i class="fas fa-save"></i> Сохранить настройки
+            </button>
+        </div>
+        
+        <button onclick="hideAdminPanel()" class="admin-btn" style="margin-top: 15px; width: 100%;">
+            <i class="fas fa-times"></i> Закрыть панель
+        </button>
+    </div>
+    
+    <!-- СЕКРЕТНАЯ ОБЛАСТЬ ВХОДА -->
+    <div class="secret-admin-area" id="secretAdminArea"></div>
+    
+    <!-- МОДАЛЬНОЕ ОКНО ВХОДА -->
+    <div class="admin-login-modal" id="adminLoginModal">
+        <div class="admin-login-box">
+            <h3><i class="fas fa-lock"></i> Вход в админ-панель</h3>
+            <input type="password" id="adminPasswordInput" class="admin-login-input" 
+                   placeholder="Введите пароль" autocomplete="off">
+            <div class="admin-login-error" id="adminLoginError">
+                <i class="fas fa-exclamation-circle"></i> Неверный пароль
+            </div>
+            <button class="admin-login-btn" onclick="checkAdminPassword()">
+                <i class="fas fa-sign-in-alt"></i> Войти
+            </button>
+            <p style="color: #9ca3af; font-size: 0.8rem; text-align: center; margin-top: 20px;">
+                Подсказка: пароль по умолчанию "admin123"
+            </p>
+        </div>
+    </div>
+    
+    <!-- СТАТУС GOOGLE SHEETS -->
+    <div class="sheets-status pending" id="sheetsStatus">
+        <i class="fas fa-sync-alt fa-spin"></i>
+        <span>Google Sheets: Подключение...</span>
+        <button class="sync-btn" onclick="testSheetsConnection()">Проверить</button>
+    </div>
+    
+    <!-- УВЕДОМЛЕНИЕ -->
+    <div id="notification" class="notification"></div>
+    
+    <!-- СООБЩЕНИЕ -->
+    <div class="admin-login-message" id="adminMessage"></div>
+    
+    <!-- QR-код библиотека -->
+    <script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.3/build/qrcode.min.js"></script>
+    
+    <script>
+        // ========== КОНФИГУРАЦИЯ ==========
+        const CONFIG = {
+            PACKAGE_PRICE: 1700,
+            BOTTLES_PER_PACKAGE: 10,
+            MAX_PACKAGES: 100,
+            STORAGE_KEY: 'antifreeze_orders_design',
+            SHEETS_KEY: 'antifreeze_sheets_config',
+            ADMIN_PASSWORD: 'admin123',
+            
+            // Google Sheets конфигурация - НАСТРОЙТЕ ЗДЕСЬ!
+            GOOGLE_SHEETS: {
+                SCRIPT_URL: '', // ← ВСТАВЬТЕ ВАШ URL ИЗ GOOGLE APPS SCRIPT
+                SHEET_ID: '',    // ← ВСТАВЬТЕ ВАШ ID GOOGLE ТАБЛИЦЫ
+                SHEET_NAME: 'Orders'
+            },
+            
+            PAYMENT_METHODS: {
+                CARD: 'card',
+                CASH: 'cash'
+            }
+        };
+        
+        // ========== ГЛОБАЛЬНЫЕ ПЕРЕМЕННЫЕ ==========
+        let orders = [];
+        let selectedPayment = null;
+        let secretClickCount = 0;
+        let secretTimeout = null;
+        
+        // ========== СЕКРЕТНЫЙ ВХОД В АДМИНКУ ==========
+        document.getElementById('secretAdminArea').addEventListener('click', function(e) {
+            secretClickCount++;
+            
+            clearTimeout(secretTimeout);
+            secretTimeout = setTimeout(() => {
+                secretClickCount = 0;
+            }, 3000);
+            
+            if (secretClickCount >= 3) {
+                showAdminLogin();
+                secretClickCount = 0;
+            }
+        });
+        
+        document.addEventListener('keydown', function(e) {
+            if (e.ctrlKey && e.shiftKey && e.key === 'A') {
+                showAdminLogin();
+                e.preventDefault();
+            }
+            
+            if (e.altKey && e.key === 'F1') {
+                showAdminLogin();
+                e.preventDefault();
+            }
+        });
+        
+        function showAdminLogin() {
+            document.getElementById('adminLoginModal').style.display = 'flex';
+            document.getElementById('adminPasswordInput').focus();
+        }
+        
+        function hideAdminLogin() {
+            document.getElementById('adminLoginModal').style.display = 'none';
+            document.getElementById('adminPasswordInput').value = '';
+            document.getElementById('adminLoginError').style.display = 'none';
+        }
+        
+        function checkAdminPassword() {
+            const input = document.getElementById('adminPasswordInput').value;
+            
+            if (input === CONFIG.ADMIN_PASSWORD) {
+                hideAdminLogin();
+                showAdminPanel();
+                showMessage('Успешный вход в админ-панель', 'success');
+            } else {
+                document.getElementById('adminLoginError').style.display = 'block';
+                document.getElementById('adminPasswordInput').value = '';
+                document.getElementById('adminPasswordInput').focus();
+                
+                if (navigator.vibrate) {
+                    navigator.vibrate([100, 50, 100]);
+                }
+            }
+        }
+        
+        function showAdminPanel() {
+            document.getElementById('adminToggle').style.display = 'block';
+            document.getElementById('adminToggle').click();
+        }
+        
+        function showMessage(text, type = 'success') {
+            const message = document.getElementById('adminMessage');
+            message.textContent = text;
+            message.style.display = 'block';
+            message.style.background = type === 'success' ? '#10b981' : 
+                                      type === 'error' ? '#ef4444' : '#FDB93A';
+            
+            setTimeout(() => {
+                message.style.display = 'none';
+            }, 3000);
+        }
+        
+        // ========== GOOGLE SHEETS ИНТЕГРАЦИЯ (ИСПРАВЛЕННАЯ) ==========
+        async function loadSheetsConfig() {
+            try {
+                const saved = localStorage.getItem(CONFIG.SHEETS_KEY);
+                if (saved) {
+                    const config = JSON.parse(saved);
+                    CONFIG.GOOGLE_SHEETS.SCRIPT_URL = config.scriptUrl || '';
+                    CONFIG.GOOGLE_SHEETS.SHEET_ID = config.sheetId || '';
+                    CONFIG.GOOGLE_SHEETS.SHEET_NAME = config.sheetName || 'Orders';
+                    
+                    updateSheetsStatus('pending');
+                    
+                    if (CONFIG.GOOGLE_SHEETS.SHEET_ID && CONFIG.GOOGLE_SHEETS.SCRIPT_URL) {
+                        await testSheetsConnection();
+                    }
+                }
+            } catch (e) {
+                console.error('Ошибка загрузки настроек Sheets:', e);
+            }
+        }
+        
+        function updateSheetsStatus(status, message = '') {
+            const statusEl = document.getElementById('sheetsStatus');
+            statusEl.className = 'sheets-status ' + status;
+            
+            const statusMap = {
+                'connected': { icon: 'fa-check', text: 'Google Sheets: Подключено' },
+                'disconnected': { icon: 'fa-times', text: 'Google Sheets: Отключено' },
+                'pending': { icon: 'fa-sync-alt fa-spin', text: 'Google Sheets: Подключение...' }
+            };
+            
+            if (statusMap[status]) {
+                const icon = statusMap[status].icon;
+                const text = message || statusMap[status].text;
+                statusEl.innerHTML = `
+                    <i class="fas ${icon}"></i>
+                    <span>${text}</span>
+                    <button class="sync-btn" onclick="testSheetsConnection()">Проверить</button>
+                `;
+            }
+        }
+        
+        async function testSheetsConnection() {
+            if (!CONFIG.GOOGLE_SHEETS.SHEET_ID) {
+                updateSheetsStatus('disconnected', 'Google Sheets: ID не указан');
+                return false;
+            }
+            
+            if (!CONFIG.GOOGLE_SHEETS.SCRIPT_URL) {
+                updateSheetsStatus('disconnected', 'Google Sheets: URL не указан');
+                return false;
+            }
+            
+            updateSheetsStatus('pending', 'Google Sheets: Проверка...');
+            
+            try {
+                const response = await fetch(CONFIG.GOOGLE_SHEETS.SCRIPT_URL, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        action: 'test',
+                        sheetId: CONFIG.GOOGLE_SHEETS.SHEET_ID
+                    })
+                });
+                
+                const data = await response.json();
+                console.log('Google Sheets ответ:', data);
+                
+                if (data.success) {
+                    updateSheetsStatus('connected', 'Google Sheets: Подключено ✅');
+                    return true;
+                } else {
+                    updateSheetsStatus('disconnected', 'Google Sheets: ' + (data.error || 'Ошибка'));
+                    return false;
+                }
+            } catch (e) {
+                console.error('Ошибка подключения:', e);
+                updateSheetsStatus('disconnected', 'Google Sheets: Сеть недоступна');
+                return false;
+            }
+        }
+        
+        async function saveToGoogleSheets(order) {
+            if (!CONFIG.GOOGLE_SHEETS.SHEET_ID || !CONFIG.GOOGLE_SHEETS.SCRIPT_URL) {
+                console.log('Google Sheets не настроен');
+                return false;
+            }
+            
+            try {
+                const response = await fetch(CONFIG.GOOGLE_SHEETS.SCRIPT_URL, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        action: 'addOrder',
+                        sheetId: CONFIG.GOOGLE_SHEETS.SHEET_ID,
+                        order: order
+                    })
+                });
+                
+                const result = await response.json();
+                console.log('Сохранение в Google Sheets:', result);
+                
+                return result.success === true;
+                
+            } catch (error) {
+                console.error('Ошибка сохранения:', error);
+                return false;
+            }
+        }
+        
+        async function loadFromGoogleSheets() {
+            if (!CONFIG.GOOGLE_SHEETS.SHEET_ID || !CONFIG.GOOGLE_SHEETS.SCRIPT_URL) {
+                console.log('Google Sheets не настроен');
+                return [];
+            }
+            
+            try {
+                const response = await fetch(CONFIG.GOOGLE_SHEETS.SCRIPT_URL, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        action: 'getOrders',
+                        sheetId: CONFIG.GOOGLE_SHEETS.SHEET_ID
+                    })
+                });
+                
+                const data = await response.json();
+                console.log('Загружено из Google Sheets:', data);
+                
+                if (data.success && data.orders) {
+                    return data.orders.map(row => ({
+                        id: row[0] || '',
+                        name: row[1] || '',
+                        phone: row[2] || '',
+                        email: row[3] || '',
+                        packages: parseInt(row[4]) || 0,
+                        bottles: parseInt(row[5]) || 0,
+                        purchased: parseInt(row[6]) || 0,
+                        used: parseInt(row[7]) || 0,
+                        remaining: parseInt(row[8]) || 0,
+                        totalPrice: parseInt(row[9]) || 0,
+                        paymentMethod: row[10] || '',
+                        status: row[11] || '',
+                        date: row[12] || '',
+                        time: row[13] || '',
+                        password: row[14] || '',
+                        activationDate: row[15] || '',
+                        history: row[16] ? JSON.parse(row[16]) : []
+                    }));
+                }
+                
+                return [];
+                
+            } catch (error) {
+                console.error('Ошибка загрузки:', error);
+                return [];
+            }
+        }
+        
+        // ========== ОСНОВНЫЕ ФУНКЦИИ ==========
+        function loadOrders() {
+            try {
+                const saved = localStorage.getItem(CONFIG.STORAGE_KEY);
+                orders = saved ? JSON.parse(saved) : [];
+            } catch (e) {
+                console.error('Ошибка загрузки заказов:', e);
+                orders = [];
+            }
+        }
+        
+        function saveOrders() {
+            try {
+                localStorage.setItem(CONFIG.STORAGE_KEY, JSON.stringify(orders));
+                
+                if (CONFIG.GOOGLE_SHEETS.SHEET_ID && CONFIG.GOOGLE_SHEETS.SCRIPT_URL) {
+                    setTimeout(async () => {
+                        try {
+                            await saveToGoogleSheets(orders[orders.length - 1]);
+                        } catch (e) {
+                            console.error('Фоновая синхронизация не удалась:', e);
+                        }
+                    }, 100);
+                }
+            } catch (e) {
+                console.error('Ошибка сохранения заказов:', e);
+            }
+        }
+        
+        function initElements() {
+            // Инициализация элементов
+        }
+        
+        function setupEventListeners() {
+            document.getElementById('decrease').addEventListener('click', () => changeQuantity(-1));
+            document.getElementById('increase').addEventListener('click', () => changeQuantity(1));
+            document.getElementById('buy-btn').addEventListener('click', processOrder);
+            document.getElementById('check-btn').addEventListener('click', checkBalance);
+            document.getElementById('order-phone').addEventListener('keypress', (e) => {
+                if (e.key === 'Enter') checkBalance();
+            });
+            document.getElementById('phone').addEventListener('input', formatPhone);
+            document.getElementById('order-phone').addEventListener('input', formatPhone);
+            document.getElementById('adminToggle').addEventListener('click', toggleAdminPanel);
+        }
+        
+        function changeQuantity(delta) {
+            const input = document.getElementById('quantity');
+            let current = parseInt(input.value);
+            let newValue = current + delta;
+            
+            if (newValue >= 1 && newValue <= 10) {
+                input.value = newValue;
+                updateDisplay();
+            }
+        }
+        
+        function updateDisplay() {
+            const packages = parseInt(document.getElementById('quantity').value);
+            const bottles = packages * CONFIG.BOTTLES_PER_PACKAGE;
+            const totalPrice = packages * CONFIG.PACKAGE_PRICE;
+            
+            document.getElementById('total-bottles').textContent = bottles;
+            document.getElementById('total-price').textContent = totalPrice.toLocaleString('ru-RU');
+            
+            if (selectedPayment === CONFIG.PAYMENT_METHODS.CARD) {
+                generateQRCode(totalPrice);
+            }
+        }
+        
+        function formatPhone(e) {
+            let value = e.target.value.replace(/\D/g, '');
+            
+            if (value.length > 0) {
+                if (value[0] === '7' || value[0] === '8') {
+                    value = value.substring(1);
+                }
+                
+                let formatted = '+7 (';
+                if (value.length > 0) formatted += value.substring(0, 3);
+                if (value.length > 3) formatted += ') ' + value.substring(3, 6);
+                if (value.length > 6) formatted += '-' + value.substring(6, 8);
+                if (value.length > 8) formatted += '-' + value.substring(8, 10);
+                
+                e.target.value = formatted;
+            }
+        }
+        
+        // ========== ВЫБОР ОПЛАТЫ ==========
+        function selectPayment(method) {
+            selectedPayment = method;
+            
+            document.querySelectorAll('.payment-card').forEach(el => {
+                el.classList.remove('selected');
+            });
+            
+            document.querySelector(`.payment-card.${method}`).classList.add('selected');
+            
+            const cardInstructions = document.getElementById('cardInstructions');
+            const cashInstructions = document.getElementById('cashInstructions');
+            
+            if (method === CONFIG.PAYMENT_METHODS.CARD) {
+                cardInstructions.style.display = 'block';
+                cashInstructions.style.display = 'none';
+                
+                const packages = parseInt(document.getElementById('quantity').value);
+                const amount = packages * CONFIG.PACKAGE_PRICE;
+                generateQRCode(amount);
+            } else {
+                cardInstructions.style.display = 'none';
+                cashInstructions.style.display = 'block';
+            }
+            
+            const buyBtn = document.getElementById('buy-btn');
+            const icon = method === CONFIG.PAYMENT_METHODS.CARD ? 'fa-credit-card' : 'fa-money-bill-wave';
+            const text = method === CONFIG.PAYMENT_METHODS.CARD ? 'ОПЛАТИТЬ КАРТОЙ' : 'СОЗДАТЬ ЗАКАЗ';
+            
+            buyBtn.innerHTML = `<i class="fas ${icon}"></i> ${text}`;
+        }
+        
+        function generateQRCode(amount) {
+            document.getElementById('qrcode').innerHTML = '';
+            
+            const qrData = `ST00012|Name=Автомагазин|PersonalAcc=40817810099910004312|BankName=АО "ТИНЬКОФФ БАНК"|BIC=044525974|CorrespAcc=30101810145250000974|PayeeINN=7710140679|Category=Коммерческие|Sum=${amount * 100}|Purpose=Оплата заказа`;
+            
+            QRCode.toCanvas(document.getElementById('qrcode'), qrData, {
+                width: 180,
+                margin: 1,
+                color: {
+                    dark: '#000000',
+                    light: '#FFFFFF'
+                }
+            }, function(error) {
+                if (error) {
+                    console.error('Ошибка генерации QR:', error);
+                    document.getElementById('qrcode').innerHTML = 
+                        '<div style="padding: 20px; color: #ef4444;">QR-код не сгенерирован</div>';
+                }
+            });
+        }
+        
+        // ========== ОБРАБОТКА ЗАКАЗА ==========
+        function validateForm(name, phone) {
+            if (!name || name.length < 2) {
+                showNotification('Введите корректное ФИО', 'error');
+                return false;
+            }
+            
+            const phoneClean = phone.replace(/\D/g, '');
+            if (!phoneClean || phoneClean.length < 10) {
+                showNotification('Введите корректный телефон', 'error');
+                return false;
+            }
+            
+            return true;
+        }
+        
+        function processOrder() {
+            if (!selectedPayment) {
+                showNotification('Выберите способ оплаты', 'warning');
+                return;
+            }
+            
+            const name = document.getElementById('name').value;
+            const phone = document.getElementById('phone').value;
+            const email = document.getElementById('email').value;
+            const packages = parseInt(document.getElementById('quantity').value);
+            
+            if (!validateForm(name, phone)) return;
+            
+            const totalPackages = orders.reduce((sum, order) => sum + order.packages, 0);
+            if (totalPackages + packages > CONFIG.MAX_PACKAGES) {
+                showNotification(`Осталось только ${CONFIG.MAX_PACKAGES - totalPackages} пакетов`, 'warning');
+                return;
+            }
+            
+            const order = createOrder(name, phone, email, packages, selectedPayment);
+            
+            if (selectedPayment === CONFIG.PAYMENT_METHODS.CASH) {
+                saveOrder(order);
+                showOrderCreatedMessage(order);
+            } else {
+                order.status = 'pending_payment';
+                saveOrder(order);
+                showPaymentInstructions(order);
+            }
+        }
+        
+        function createOrder(name, phone, email, packages, paymentMethod) {
+            const orderId = '#' + Date.now().toString().slice(-6);
+            const bottles = packages * CONFIG.BOTTLES_PER_PACKAGE;
+            const password = generatePassword();
+            
+            return {
+                id: orderId,
+                name: name.trim(),
+                phone: phone.trim(),
+                email: (email || '').trim(),
+                packages: packages,
+                bottles: bottles,
+                purchased: bottles,
+                used: 0,
+                remaining: 0,
+                totalPrice: packages * CONFIG.PACKAGE_PRICE,
+                date: new Date().toLocaleDateString('ru-RU'),
+                time: new Date().toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' }),
+                password: password,
+                paymentMethod: paymentMethod,
+                status: paymentMethod === CONFIG.PAYMENT_METHODS.CASH ? 'pending_activation' : 'pending_payment',
+                activated: false,
+                activationDate: null,
+                history: [{
+                    date: new Date().toLocaleString('ru-RU'),
+                    action: 'Создан заказ',
+                    details: `${bottles} бутылок, оплата: ${paymentMethod === CONFIG.PAYMENT_METHODS.CASH ? 'наличные' : 'карта'}, статус: ожидание`
+                }]
+            };
+        }
+        
+        function generatePassword() {
+            const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+            let password = '';
+            for (let i = 0; i < 6; i++) {
+                password += chars.charAt(Math.floor(Math.random() * chars.length));
+            }
+            return password;
+        }
+        
+        function saveOrder(order) {
+            orders.push(order);
+            saveOrders();
+            updateStatistics();
+            refreshAdminTables();
+            
+            return order;
+        }
+        
+        function showOrderCreatedMessage(order) {
+            const isCash = order.paymentMethod === CONFIG.PAYMENT_METHODS.CASH;
+            
+            const html = `
+                <div style="text-align: center; padding: 30px;">
+                    <div style="font-size: 4rem; color: ${isCash ? '#10b981' : '#3b82f6'}; margin-bottom: 20px;">
+                        <i class="fas fa-${isCash ? 'money-bill-wave' : 'credit-card'}"></i>
+                    </div>
+                    
+                    <h4 style="color: #1e40af; margin-bottom: 15px;">
+                        Заказ ${order.id} создан!
+                    </h4>
+                    
+                    <div style="background: white; padding: 20px; border-radius: 12px; margin: 20px 0; border: 2px solid ${isCash ? '#10b981' : '#3b82f6'};">
+                        <p><strong>Клиент:</strong> ${order.name}</p>
+                        <p><strong>Телефон:</strong> ${order.phone}</p>
+                        <div style="font-size: 2.5rem; color: #FDB93A; font-weight: 800; margin: 15px 0;">
+                            ${order.bottles} бутылок
+                        </div>
+                        <p><strong>Сумма:</strong> ${order.totalPrice.toLocaleString('ru-RU')}₽</p>
+                        <p><strong>Способ оплаты:</strong> ${isCash ? 'Наличные в магазине' : 'Карта онлайн'}</p>
+                        <p><strong>Статус:</strong> <span style="color: #f59e0b;">Ожидает активации</span></p>
+                    </div>
+                    
+                    ${isCash ? `
+                        <div style="background: #f0fdf4; padding: 15px; border-radius: 10px; margin: 15px 0; border: 2px solid #10b981;">
+                            <p><strong>⚠️ Для активации заказа:</strong></p>
+                            <p>Придите в магазин по адресу: <strong>ул. Автомобильная, 12</strong></p>
+                            <p>Назовите номер заказа: <code style="font-size: 1.2rem;">${order.id}</code></p>
+                            <p>Оплатите наличными и мы активируем ваш заказ</p>
+                        </div>
+                    ` : `
+                        <div style="background: #f0f9ff; padding: 15px; border-radius: 10px; margin: 15px 0; border: 2px solid #3b82f6;">
+                            <p><strong>💳 Для завершения оплаты:</strong></p>
+                            <p>1. Отсканируйте QR-код выше</p>
+                            <p>2. Или переведите на карту: <code>2200 1234 5678 9012</code></p>
+                            <p>3. После оплаты мы активируем ваш заказ</p>
+                        </div>
+                    `}
+                    
+                    <p style="color: #6b7280; font-size: 0.9rem; margin-top: 20px;">
+                        <i class="fas fa-info-circle"></i> После активации вы сможете проверять остаток по телефону
+                    </p>
+                </div>
+            `;
+            
+            document.getElementById('balance-result').innerHTML = html;
+            document.getElementById('balance-result').scrollIntoView({ behavior: 'smooth' });
+            
+            document.getElementById('name').value = '';
+            document.getElementById('phone').value = '';
+            document.getElementById('email').value = '';
+            document.getElementById('quantity').value = '1';
+            updateDisplay();
+            
+            showNotification('Заказ успешно создан! Ожидает активации.', 'success');
+        }
+        
+        function showPaymentInstructions(order) {
+            const amount = order.totalPrice;
+            
+            const html = `
+                <div style="text-align: center; padding: 25px;">
+                    <div style="font-size: 3rem; color: #3b82f6; margin-bottom: 15px;">
+                        <i class="fas fa-credit-card"></i>
+                    </div>
+                    <h4 style="color: #1e40af; margin-bottom: 15px;">Оплата заказа ${order.id}</h4>
+                    <p style="font-size: 1.4rem; font-weight: 700; color: #10b981; margin: 20px 0;">
+                        ${amount.toLocaleString('ru-RU')}₽
+                    </p>
+                    
+                    <div style="background: white; padding: 20px; border-radius: 12px; margin: 20px 0; border: 2px solid #e5e7eb;">
+                        <p><strong>Реквизиты для оплаты:</strong></p>
+                        <p>1. Отсканируйте QR-код выше</p>
+                        <p>2. Или переведите на карту: <code>2200 1234 5678 9012</code></p>
+                        <p>3. В комментарии укажите: ${order.id}</p>
+                    </div>
+                    
+                    <p style="color: #6b7280; font-size: 0.9rem; margin-top: 20px;">
+                        После оплаты мы проверим платеж и активируем ваш заказ в течение 15 минут
+                    </p>
+                </div>
+            `;
+            
+            document.getElementById('balance-result').innerHTML = html;
+            document.getElementById('balance-result').scrollIntoView({ behavior: 'smooth' });
+            
+            showNotification('Заказ создан! Оплатите по реквизитам выше.', 'success');
+        }
+        
+        // ========== ПРОВЕРКА БАЛАНСА ==========
+        function checkBalance() {
+            const phoneInput = document.getElementById('order-phone');
+            const phone = phoneInput.value.trim();
+            
+            if (!phone) {
+                showNotification('Введите номер телефона', 'warning');
+                phoneInput.focus();
+                return;
+            }
+            
+            const phoneClean = phone.replace(/\D/g, '');
+            const foundOrders = orders.filter(order => 
+                order.phone.replace(/\D/g, '').includes(phoneClean)
+            );
+            
+            const resultEl = document.getElementById('balance-result');
+            
+            if (foundOrders.length > 0) {
+                let html = `<div style="text-align: left;">`;
+                
+                if (foundOrders.length > 1) {
+                    html += `<h4 style="color: #1e40af; margin-bottom: 20px; text-align: center;">
+                        <i class="fas fa-user"></i> Найдено ${foundOrders.length} заказа
+                    </h4>`;
+                }
+                
+                foundOrders.forEach(order => {
+                    const statusText = getStatusText(order.status);
+                    const statusColor = getStatusColor(order.status);
+                    
+                    html += `
+                        <div style="background: linear-gradient(45deg, #f8fafc, #f0f9ff); border-radius: 12px; padding: 20px; margin-bottom: 20px; border-left: 4px solid ${statusColor};">
+                            <p><strong>Заказ:</strong> ${order.id}</p>
+                            <p><strong>Клиент:</strong> ${order.name}</p>
+                            <div style="font-size: 2rem; color: ${order.remaining > 0 ? '#FDB93A' : '#6b7280'}; font-weight: 800; margin: 15px 0; text-align: center;">
+                                ${order.remaining} бутылок
+                            </div>
+                            <p><strong>Куплено:</strong> ${order.purchased} шт | <strong>Использовано:</strong> ${order.used} шт</p>
+                            <p><strong>Статус:</strong> <span style="color: ${statusColor};">${statusText}</span></p>
+                            <p><strong>Дата:</strong> ${order.date} ${order.time}</p>
+                            ${order.activated && order.activationDate ? `<p><strong>Активирован:</strong> ${order.activationDate}</p>` : ''}
+                        </div>
+                    `;
+                });
+                
+                html += `<p style="text-align: center; color: #6b7280; font-size: 0.9rem; margin-top: 20px;">
+                    <i class="fas fa-store"></i> Адрес магазина: ул. Автомобильная, 12
+                </p></div>`;
+                
+                resultEl.innerHTML = html;
+            } else {
+                resultEl.innerHTML = `
+                    <div style="text-align: center; padding: 30px;">
+                        <div style="font-size: 3rem; color: #ef4444; margin-bottom: 15px;">
+                            <i class="fas fa-exclamation-triangle"></i>
+                        </div>
+                        <p style="font-size: 1.2rem; color: #4b5563; margin-bottom: 10px;">Заказ не найден</p>
+                        <p style="color: #6b7280;">Проверьте правильность телефона</p>
+                    </div>
+                `;
+            }
+            
+            phoneInput.value = '';
+        }
+        
+        function getStatusText(status) {
+            switch(status) {
+                case 'active': return '✅ Активен';
+                case 'pending_activation': return '⏳ Ожидает оплаты и активации';
+                case 'pending_payment': return '⏳ Ожидает оплаты';
+                case 'inactive': return '❌ Неактивен';
+                default: return status;
+            }
+        }
+        
+        function getStatusColor(status) {
+            switch(status) {
+                case 'active': return '#10b981';
+                case 'pending_activation': return '#f59e0b';
+                case 'pending_payment': return '#3b82f6';
+                case 'inactive': return '#ef4444';
+                default: return '#6b7280';
+            }
+        }
+        
+        // ========== АДМИН-ПАНЕЛЬ ==========
+        function toggleAdminPanel() {
+            const panel = document.getElementById('adminPanel');
+            const isVisible = panel.style.display === 'block';
+            
+            if (!isVisible) {
+                panel.style.display = 'block';
+                refreshAdminTables();
+                updateStatistics();
+            } else {
+                panel.style.display = 'none';
+            }
+        }
+        
+        function hideAdminPanel() {
+            document.getElementById('adminPanel').style.display = 'none';
+        }
+        
+        function switchAdminTab(tabName) {
+            document.querySelectorAll('.admin-tab-content').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            
+            document.querySelectorAll('.admin-tab').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            
+            document.getElementById(tabName + 'Tab').classList.add('active');
+            document.querySelector(`.admin-tab[onclick*="${tabName}"]`).classList.add('active');
+            
+            if (tabName === 'activation') {
+                refreshPendingOrders();
+            } else if (tabName === 'clients') {
+                refreshClientsTable();
+            } else if (tabName === 'writeoff') {
+                refreshWriteoffHistory();
+            } else if (tabName === 'stats') {
+                updateStatistics();
+            }
+        }
+        
+        function refreshAdminTables() {
+            refreshPendingOrders();
+            refreshClientsTable();
+            refreshWriteoffHistory();
+            updateStatistics();
+        }
+        
+        // ========== АКТИВАЦИЯ АККАУНТОВ ==========
+        function refreshPendingOrders() {
+            const pendingOrders = orders.filter(order => 
+                order.status === 'pending_activation' || order.status === 'pending_payment'
+            );
+            
+            const tableBody = document.querySelector('#pendingOrdersTable tbody');
+            tableBody.innerHTML = '';
+            
+            if (pendingOrders.length === 0) {
+                tableBody.innerHTML = `
+                    <tr>
+                        <td colspan="9" style="text-align: center; padding: 20px; color: #9ca3af;">
+                            Нет заказов, ожидающих активации
+                        </td>
+                    </tr>
+                `;
+                return;
+            }
+            
+            pendingOrders.forEach(order => {
+                const row = document.createElement('tr');
+                
+                const paymentIcon = order.paymentMethod === 'cash' ? '💵' : '💳';
+                const paymentText = order.paymentMethod === 'cash' ? 'Нал' : 'Карта';
+                
+                let statusText = '';
+                let statusClass = '';
+                if (order.status === 'pending_activation') {
+                    statusText = 'Ожидает оплаты наличными';
+                    statusClass = 'status-pending';
+                } else if (order.status === 'pending_payment') {
+                    statusText = 'Ожидает оплаты картой';
+                    statusClass = 'status-pending';
+                }
+                
+                row.innerHTML = `
+                    <td><strong>${order.id}</strong></td>
+                    <td>${order.name}</td>
+                    <td>${order.phone}</td>
+                    <td>${order.packages}</td>
+                    <td>${order.bottles}</td>
+                    <td>${order.totalPrice.toLocaleString('ru-RU')}₽</td>
+                    <td><span class="${order.paymentMethod === 'cash' ? 'payment-cash' : 'payment-card'}">${paymentIcon} ${paymentText}</span></td>
+                    <td>${order.date}<br>${order.time}</td>
+                    <td>
+                        <button onclick="activateOrder('${order.id}')" class="admin-btn success small">
+                            <i class="fas fa-check"></i> Активировать
+                        </button>
+                        <button onclick="viewOrderDetails('${order.id}')" class="admin-btn small">
+                            <i class="fas fa-eye"></i>
+                        </button>
+                    </td>
+                `;
+                
+                tableBody.appendChild(row);
+            });
+        }
+        
+        function activateOrder(orderId) {
+            const order = orders.find(o => o.id === orderId);
+            if (!order) {
+                showNotification('Заказ не найден', 'error');
+                return;
+            }
+            
+            if (order.status === 'active') {
+                showNotification('Заказ уже активирован', 'warning');
+                return;
+            }
+            
+            const confirmation = confirm(`Активировать заказ ${orderId}?\nКлиент: ${order.name}\nТелефон: ${order.phone}\nБутылок: ${order.bottles}\nСумма: ${order.totalPrice}₽\n\nПосле активации клиент сможет забирать товар.`);
+            
+            if (!confirmation) return;
+            
+            order.status = 'active';
+            order.activated = true;
+            order.activationDate = new Date().toLocaleString('ru-RU');
+            order.remaining = order.bottles;
+            
+            order.history.push({
+                date: new Date().toLocaleString('ru-RU'),
+                action: 'Активация заказа',
+                details: `Заказ активирован, доступно ${order.bottles} бутылок`
+            });
+            
+            saveOrders();
+            refreshPendingOrders();
+            refreshClientsTable();
+            updateStatistics();
+            
+            showNotification(`Заказ ${orderId} успешно активирован! Баланс: ${order.bottles} бутылок`, 'success');
+        }
+        
+        function activateAllPaid() {
+            const pendingOrders = orders.filter(order => 
+                (order.status === 'pending_activation' && order.paymentMethod === 'cash') ||
+                (order.status === 'pending_payment' && order.paymentMethod === 'card')
+            );
+            
+            if (pendingOrders.length === 0) {
+                showNotification('Нет заказов для массовой активации', 'warning');
+                return;
+            }
+            
+            const confirmation = confirm(`Активировать все ${pendingOrders.length} заказов?\n\nЭто действие нельзя отменить.`);
+            
+            if (!confirmation) return;
+            
+            let activatedCount = 0;
+            pendingOrders.forEach(order => {
+                order.status = 'active';
+                order.activated = true;
+                order.activationDate = new Date().toLocaleString('ru-RU');
+                order.remaining = order.bottles;
+                
+                order.history.push({
+                    date: new Date().toLocaleString('ru-RU'),
+                    action: 'Массовая активация',
+                    details: `Заказ активирован, доступно ${order.bottles} бутылок`
+                });
+                
+                activatedCount++;
+            });
+            
+            saveOrders();
+            refreshPendingOrders();
+            refreshClientsTable();
+            updateStatistics();
+            
+            showNotification(`Активировано ${activatedCount} заказов!`, 'success');
+        }
+        
+        function searchOrderForActivation() {
+            const orderId = document.getElementById('searchOrderId').value.trim();
+            const phone = document.getElementById('searchOrderPhone').value.trim();
+            
+            let foundOrders = [];
+            
+            if (orderId) {
+                foundOrders = orders.filter(order => order.id === orderId);
+            } else if (phone) {
+                const phoneClean = phone.replace(/\D/g, '');
+                foundOrders = orders.filter(order => 
+                    order.phone.replace(/\D/g, '').includes(phoneClean) &&
+                    (order.status === 'pending_activation' || order.status === 'pending_payment')
+                );
+            }
+            
+            const resultEl = document.getElementById('activationResult');
+            
+            if (foundOrders.length > 0) {
+                let html = '<strong>Найдены заказы:</strong><br><br>';
+                
+                foundOrders.forEach(order => {
+                    const paymentText = order.paymentMethod === 'cash' ? 'Наличные' : 'Карта';
+                    
+                    html += `
+                        <div style="background: #374151; padding: 10px; margin: 5px 0; border-radius: 8px; border-left: 3px solid #FDB93A;">
+                            <strong>${order.id}</strong> - ${order.name}<br>
+                            Телефон: ${order.phone}<br>
+                            Бутылок: ${order.bottles} | Сумма: ${order.totalPrice}₽<br>
+                            Оплата: ${paymentText}<br>
+                            <button onclick="activateOrder('${order.id}')" class="admin-btn success small" style="margin-top: 5px;">
+                                <i class="fas fa-check"></i> Активировать
+                            </button>
+                        </div>
+                    `;
+                });
+                
+                resultEl.innerHTML = html;
+            } else {
+                resultEl.innerHTML = '<span style="color: #ef4444">Заказы не найдены</span>';
+            }
+        }
+        
+        function viewOrderDetails(orderId) {
+            const order = orders.find(o => o.id === orderId);
+            if (!order) return;
+            
+            const details = `
+                <strong>Детали заказа ${orderId}:</strong><br><br>
+                ФИО: ${order.name}<br>
+                Телефон: ${order.phone}<br>
+                Email: ${order.email || 'не указан'}<br>
+                Пакетов: ${order.packages}<br>
+                Бутылок: ${order.bottles}<br>
+                Сумма: ${order.totalPrice.toLocaleString('ru-RU')}₽<br>
+                Оплата: ${order.paymentMethod === 'cash' ? 'Наличные' : 'Карта'}<br>
+                Статус: ${getStatusText(order.status)}<br>
+                Дата создания: ${order.date} ${order.time}<br>
+                ${order.activationDate ? `Дата активации: ${order.activationDate}<br>` : ''}
+                История:<br>
+                ${order.history.map(h => `• ${h.date}: ${h.action} - ${h.details}`).join('<br>')}
+            `;
+            
+            alert(details);
+        }
+        
+        // ========== ТАБЛИЦА КЛИЕНТОВ ==========
+        function refreshClientsTable() {
+            const tableBody = document.querySelector('#allClientsTable tbody');
+            tableBody.innerHTML = '';
+            
+            if (orders.length === 0) {
+                tableBody.innerHTML = `
+                    <tr>
+                        <td colspan="9" style="text-align: center; padding: 20px; color: #9ca3af;">
+                            Нет заказов
+                        </td>
+                    </tr>
+                `;
+                return;
+            }
+            
+            const sortedOrders = [...orders].sort((a, b) => {
+                return new Date(b.date + ' ' + b.time) - new Date(a.date + ' ' + a.time);
+            });
+            
+            sortedOrders.forEach(order => {
+                const row = document.createElement('tr');
+                
+                const statusText = getStatusText(order.status);
+                const statusClass = order.status === 'active' ? 'status-active' : 
+                                  order.status === 'pending_activation' || order.status === 'pending_payment' ? 'status-pending' : 
+                                  'status-inactive';
+                
+                const paymentIcon = order.paymentMethod === 'cash' ? '💵' : '💳';
+                const paymentClass = order.paymentMethod === 'cash' ? 'payment-cash' : 'payment-card';
+                
+                row.innerHTML = `
+                    <td><span class="${statusClass}">${statusText}</span></td>
+                    <td>${order.name}</td>
+                    <td>${order.phone}</td>
+                    <td><strong>${order.id}</strong></td>
+                    <td>${order.purchased}</td>
+                    <td>${order.remaining}</td>
+                    <td><span class="${paymentClass}">${paymentIcon}</span></td>
+                    <td>${order.date}<br><small>${order.time}</small></td>
+                    <td>
+                        ${order.status === 'active' ? `
+                            <button onclick="adminUseBottlesPrompt('${order.id}')" class="admin-btn warning small">
+                                <i class="fas fa-minus"></i>
+                            </button>
+                        ` : `
+                            <button onclick="activateOrder('${order.id}')" class="admin-btn success small">
+                                <i class="fas fa-check"></i>
+                            </button>
+                        `}
+                        <button onclick="viewOrderDetails('${order.id}')" class="admin-btn small">
+                            <i class="fas fa-eye"></i>
+                        </button>
+                    </td>
+                `;
+                
+                tableBody.appendChild(row);
+            });
+        }
+        
+        function exportClientsCSV() {
+            const headers = ['ID', 'ФИО', 'Телефон', 'Email', 'Пакетов', 'Бутылок куплено', 'Остаток бутылок', 'Использовано', 'Сумма', 'Способ оплаты', 'Статус', 'Дата создания', 'Дата активации'];
+            
+            let csv = headers.join(';') + '\n';
+            
+            orders.forEach(order => {
+                const row = [
+                    order.id,
+                    `"${order.name}"`,
+                    order.phone,
+                    order.email || '',
+                    order.packages,
+                    order.purchased,
+                    order.remaining,
+                    order.used,
+                    order.totalPrice,
+                    order.paymentMethod === 'cash' ? 'Наличные' : 'Карта',
+                    getStatusText(order.status),
+                    order.date + ' ' + order.time,
+                    order.activationDate || ''
+                ];
+                
+                csv += row.join(';') + '\n';
+            });
+            
+            const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+            const link = document.createElement('a');
+            const url = URL.createObjectURL(blob);
+            link.setAttribute('href', url);
+            link.setAttribute('download', `клиенты_незамерзайка_${new Date().toISOString().split('T')[0]}.csv`);
+            link.style.visibility = 'hidden';
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            
+            showNotification('Данные экспортированы в CSV', 'success');
+        }
+        
+        // ========== СПИСАНИЕ БУТЫЛОК ==========
+        function adminUseBottlesPrompt(orderId) {
+            const order = orders.find(o => o.id === orderId);
+            if (!order) {
+                showNotification('Заказ не найден', 'error');
+                return;
+            }
+            
+            const bottles = prompt(`Сколько бутылок списать у ${order.name}?\nТекущий остаток: ${order.remaining} бутылок`, '1');
+            
+            if (!bottles || isNaN(bottles) || parseInt(bottles) <= 0) {
+                showNotification('Введите корректное количество', 'error');
+                return;
+            }
+            
+            const bottlesToUse = parseInt(bottles);
+            
+            if (bottlesToUse > order.remaining) {
+                showNotification(`Недостаточно бутылок. Остаток: ${order.remaining}`, 'error');
+                return;
+            }
+            
+            adminUseBottlesByOrder(order, bottlesToUse);
+        }
+        
+        function adminUseBottles() {
+            const phone = document.getElementById('adminPhone').value.trim();
+            const bottlesInput = document.getElementById('adminBottles').value;
+            
+            if (!phone || !bottlesInput) {
+                showNotification('Заполните телефон и количество', 'error');
+                return;
+            }
+            
+            const bottlesToUse = parseInt(bottlesInput);
+            if (bottlesToUse <= 0) {
+                showNotification('Введите корректное количество', 'error');
+                return;
+            }
+            
+            const phoneClean = phone.replace(/\D/g, '');
+            const foundOrders = orders.filter(order => 
+                order.phone.replace(/\D/g, '').includes(phoneClean) && order.status === 'active'
+            );
+            
+            if (foundOrders.length === 0) {
+                showNotification('Активный клиент не найден', 'error');
+                return;
+            }
+            
+            const order = foundOrders[0];
+            adminUseBottlesByOrder(order, bottlesToUse);
+            
+            document.getElementById('adminPhone').value = '';
+            document.getElementById('adminBottles').value = '';
+        }
+        
+        function adminUseBottlesByOrder(order, bottlesToUse) {
+            if (order.remaining < bottlesToUse) {
+                showNotification(`Недостаточно бутылок. Остаток: ${order.remaining}`, 'error');
+                return;
+            }
+            
+            order.used += bottlesToUse;
+            order.remaining -= bottlesToUse;
+            
+            order.history.push({
+                date: new Date().toLocaleString('ru-RU'),
+                action: 'Списание бутылок',
+                details: `Списано ${bottlesToUse} бутылок. Остаток: ${order.remaining}`
+            });
+            
+            saveOrders();
+            refreshClientsTable();
+            refreshWriteoffHistory();
+            updateStatistics();
+            
+            showNotification(`Списано ${bottlesToUse} бутылок у ${order.name}. Остаток: ${order.remaining}`, 'success');
+        }
+        
+        function refreshWriteoffHistory() {
+            const tableBody = document.querySelector('#writeoffHistoryTable tbody');
+            tableBody.innerHTML = '';
+            
+            let writeoffHistory = [];
+            
+            orders.forEach(order => {
+                order.history.forEach(entry => {
+                    if (entry.action === 'Списание бутылок') {
+                        writeoffHistory.push({
+                            date: entry.date,
+                            clientName: order.name,
+                            phone: order.phone,
+                            details: entry.details,
+                            orderId: order.id
+                        });
+                    }
+                });
+            });
+            
+            if (writeoffHistory.length === 0) {
+                tableBody.innerHTML = `
+                    <tr>
+                        <td colspan="6" style="text-align: center; padding: 20px; color: #9ca3af;">
+                            Нет истории списаний
+                        </td>
+                    </tr>
+                `;
+                return;
+            }
+            
+            writeoffHistory.sort((a, b) => new Date(b.date) - new Date(a.date));
+            
+            writeoffHistory.forEach(entry => {
+                const match = entry.details.match(/Списано (\d+) бутылок\. Остаток: (\d+)/);
+                const writtenOff = match ? match[1] : '?';
+                const remaining = match ? match[2] : '?';
+                
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${entry.date}</td>
+                    <td>${entry.clientName}</td>
+                    <td>${entry.phone}</td>
+                    <td>${writtenOff}</td>
+                    <td>${remaining}</td>
+                    <td>Админ</td>
+                `;
+                tableBody.appendChild(row);
+            });
+        }
+        
+        // ========== СТАТИСТИКА ==========
+        function updateStatistics() {
+            const totalPackages = orders.reduce((sum, order) => sum + order.packages, 0);
+            const totalBottles = orders.reduce((sum, order) => sum + order.bottles, 0);
+            const soldPackagesEl = document.getElementById('sold-packages');
+            const remainingPackagesEl = document.getElementById('remaining-packages');
+            const progressFillEl = document.getElementById('progress-fill');
+            const progressPercentEl = document.getElementById('progress-percent');
+            
+            const remaining = Math.max(CONFIG.MAX_PACKAGES - totalPackages, 0);
+            const percentage = (totalPackages / CONFIG.MAX_PACKAGES) * 100;
+            
+            soldPackagesEl.textContent = totalPackages;
+            remainingPackagesEl.textContent = remaining;
+            progressPercentEl.textContent = Math.round(percentage) + '%';
+            progressFillEl.style.width = `${Math.min(percentage, 100)}%`;
+            
+            if (percentage > 80) {
+                progressFillEl.style.background = 'linear-gradient(45deg, #ef4444, #FDB93A)';
+            } else if (percentage > 50) {
+                progressFillEl.style.background = 'linear-gradient(45deg, #FDB93A, #fbbf24)';
+            }
+            
+            updateAdminStats(totalPackages, totalBottles);
+        }
+        
+        function updateAdminStats(totalPackages = null, totalBottles = null) {
+            if (totalPackages === null) {
+                totalPackages = orders.reduce((sum, order) => sum + order.packages, 0);
+                totalBottles = orders.reduce((sum, order) => sum + order.bottles, 0);
+            }
+            
+            const totalUsed = orders.reduce((sum, order) => sum + order.used, 0);
+            const activeClients = orders.filter(order => order.status === 'active').length;
+            const pendingClients = orders.filter(order => 
+                order.status === 'pending_activation' || order.status === 'pending_payment'
+            ).length;
+            
+            const cashOrders = orders.filter(order => order.paymentMethod === CONFIG.PAYMENT_METHODS.CASH).length;
+            const cardOrders = orders.filter(order => order.paymentMethod === CONFIG.PAYMENT_METHODS.CARD).length;
+            
+            const totalRevenue = orders.reduce((sum, order) => sum + order.totalPrice, 0);
+            const cashRevenue = orders
+                .filter(order => order.paymentMethod === CONFIG.PAYMENT_METHODS.CASH)
+                .reduce((sum, order) => sum + order.totalPrice, 0);
+            const cardRevenue = orders
+                .filter(order => order.paymentMethod === CONFIG.PAYMENT_METHODS.CARD)
+                .reduce((sum, order) => sum + order.totalPrice, 0);
+            
+            document.getElementById('adminStats').innerHTML = `
+                Всего заказов: <strong>${orders.length}</strong><br>
+                Активных клиентов: <strong>${activeClients}</strong><br>
+                Ожидают активации: <strong>${pendingClients}</strong><br>
+                Продано пакетов: <strong>${totalPackages}/${CONFIG.MAX_PACKAGES}</strong><br>
+                Бутылок на руках: <strong>${totalBottles - totalUsed}</strong><br>
+                Использовано: <strong>${totalUsed}</strong>
+            `;
+            
+            document.getElementById('totalOrdersCount').textContent = orders.length;
+            document.getElementById('activeClientsCount').textContent = activeClients;
+            document.getElementById('pendingClientsCount').textContent = pendingClients;
+            document.getElementById('totalBottlesCount').textContent = totalBottles;
+            
+            document.getElementById('totalRevenue').textContent = totalRevenue.toLocaleString('ru-RU') + ' ₽';
+            document.getElementById('cashRevenue').textContent = cashRevenue.toLocaleString('ru-RU') + ' ₽';
+            document.getElementById('cardRevenue').textContent = cardRevenue.toLocaleString('ru-RU') + ' ₽';
+        }
+        
+        // ========== СИНХРОНИЗАЦИЯ GOOGLE SHEETS ==========
+        async function syncWithGoogleSheets() {
+            updateSheetsStatus('pending', 'Google Sheets: Синхронизация...');
+            
+            try {
+                if (!CONFIG.GOOGLE_SHEETS.SHEET_ID || !CONFIG.GOOGLE_SHEETS.SCRIPT_URL) {
+                    throw new Error('Google Sheets не настроен');
+                }
+                
+                const response = await fetch(CONFIG.GOOGLE_SHEETS.SCRIPT_URL, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        action: 'syncAllOrders',
+                        sheetId: CONFIG.GOOGLE_SHEETS.SHEET_ID,
+                        orders: orders
+                    })
+                });
+                
+                const data = await response.json();
+                
+                if (data.success) {
+                    updateSheetsStatus('connected', 'Google Sheets: Синхронизировано ✅');
+                    showMessage('Данные синхронизированы с Google Sheets', 'success');
+                } else {
+                    updateSheetsStatus('disconnected', 'Google Sheets: Ошибка синхронизации');
+                    showMessage('Ошибка синхронизации: ' + (data.error || ''), 'error');
+                }
+                
+            } catch (error) {
+                updateSheetsStatus('disconnected', 'Google Sheets: Ошибка сети');
+                showMessage('Ошибка сети при синхронизации', 'error');
+            }
+        }
+        
+        // ========== НАСТРОЙКИ GOOGLE SHEETS ==========
+        function toggleSheetsConfig() {
+            const configEl = document.getElementById('sheetsConfig');
+            configEl.style.display = configEl.style.display === 'none' ? 'block' : 'none';
+            
+            if (configEl.style.display === 'block') {
+                document.getElementById('sheetId').value = CONFIG.GOOGLE_SHEETS.SHEET_ID;
+                document.getElementById('scriptUrl').value = CONFIG.GOOGLE_SHEETS.SCRIPT_URL;
+            }
+        }
+        
+        async function testConnection() {
+            const sheetId = document.getElementById('sheetId').value.trim();
+            const scriptUrl = document.getElementById('scriptUrl').value.trim();
+            
+            if (!sheetId || !scriptUrl) {
+                alert('Заполните оба поля');
+                return;
+            }
+            
+            const resultEl = document.getElementById('connectionTestResult');
+            resultEl.style.display = 'block';
+            resultEl.innerHTML = '<div style="text-align: center;"><i class="fas fa-spinner fa-spin"></i> Проверка подключения...</div>';
+            
+            try {
+                const response = await fetch(scriptUrl, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        action: 'test',
+                        sheetId: sheetId
+                    })
+                });
+                
+                const data = await response.json();
+                
+                if (data.success) {
+                    resultEl.innerHTML = `
+                        <div style="background: #10b981; color: white; padding: 15px; border-radius: 8px;">
+                            <h5><i class="fas fa-check-circle"></i> Подключение успешно!</h5>
+                            <p>${data.message}</p>
+                            ${data.sheetName ? `<p>Лист: ${data.sheetName}</p>` : ''}
+                            ${data.rowCount ? `<p>Строк: ${data.rowCount}</p>` : ''}
+                        </div>
+                    `;
+                } else {
+                    resultEl.innerHTML = `
+                        <div style="background: #ef4444; color: white; padding: 15px; border-radius: 8px;">
+                            <h5><i class="fas fa-times-circle"></i> Ошибка подключения</h5>
+                            <p>${data.error || 'Неизвестная ошибка'}</p>
+                        </div>
+                    `;
+                }
+            } catch (error) {
+                resultEl.innerHTML = `
+                    <div style="background: #ef4444; color: white; padding: 15px; border-radius: 8px;">
+                        <h5><i class="fas fa-times-circle"></i> Ошибка сети</h5>
+                        <p>Не удалось подключиться к серверу</p>
+                        <small>${error.toString()}</small>
+                    </div>
+                `;
+            }
+        }
+        
+        function saveSheetsConfig() {
+            const sheetId = document.getElementById('sheetId').value.trim();
+            const scriptUrl = document.getElementById('scriptUrl').value.trim();
+            
+            if (!sheetId || !scriptUrl) {
+                alert('Заполните оба поля');
+                return;
+            }
+            
+            CONFIG.GOOGLE_SHEETS.SHEET_ID = sheetId;
+            CONFIG.GOOGLE_SHEETS.SCRIPT_URL = scriptUrl;
+            
+            localStorage.setItem(CONFIG.SHEETS_KEY, JSON.stringify({
+                sheetId: sheetId,
+                scriptUrl: scriptUrl,
+                sheetName: 'Orders'
+            }));
+            
+            updateSheetsStatus('pending');
+            testSheetsConnection();
+            
+            showMessage('Настройки Google Sheets сохранены!', 'success');
+            toggleSheetsConfig();
+        }
+        
+        // ========== ДОПОЛНИТЕЛЬНЫЕ ФУНКЦИИ ==========
+        function adminExportData() {
+            const dataStr = JSON.stringify(orders, null, 2);
+            const dataUri = 'data:application/json;charset=utf-8,'+ encodeURIComponent(dataStr);
+            const exportFileDefaultName = `заказы_незамерзайка_${new Date().toISOString().split('T')[0]}.json`;
+            
+            const linkElement = document.createElement('a');
+            linkElement.setAttribute('href', dataUri);
+            linkElement.setAttribute('download', exportFileDefaultName);
+            linkElement.click();
+            
+            showNotification('Все данные экспортированы в JSON', 'success');
+        }
+        
+        function adminResetData() {
+            if (confirm('ВНИМАНИЕ! Вы уверены что хотите удалить ВСЕ данные? Это действие нельзя отменить!')) {
+                localStorage.removeItem(CONFIG.STORAGE_KEY);
+                localStorage.removeItem(CONFIG.SHEETS_KEY);
+                orders = [];
+                CONFIG.GOOGLE_SHEETS.SHEET_ID = '';
+                CONFIG.GOOGLE_SHEETS.SCRIPT_URL = '';
+                saveOrders();
+                updateStatistics();
+                refreshAdminTables();
+                updateSheetsStatus('disconnected', 'Google Sheets: Отключено');
+                showNotification('Все данные сброшены', 'warning');
+            }
+        }
+        
+        function changeAdminPassword() {
+            const newPassword = document.getElementById('newAdminPassword').value.trim();
+            
+            if (!newPassword) {
+                showNotification('Введите новый пароль', 'error');
+                return;
+            }
+            
+            if (newPassword.length < 4) {
+                showNotification('Пароль должен быть не менее 4 символов', 'error');
+                return;
+            }
+            
+            CONFIG.ADMIN_PASSWORD = newPassword;
+            document.getElementById('newAdminPassword').value = '';
+            
+            showNotification('Пароль изменен! Новый пароль: ' + newPassword, 'success');
+        }
+        
+        function saveAuctionSettings() {
+            const maxPackages = parseInt(document.getElementById('maxPackages').value);
+            const packagePrice = parseInt(document.getElementById('packagePrice').value);
+            
+            if (isNaN(maxPackages) || maxPackages <= 0) {
+                showNotification('Введите корректное максимальное количество пакетов', 'error');
+                return;
+            }
+            
+            if (isNaN(packagePrice) || packagePrice <= 0) {
+                showNotification('Введите корректную цену пакета', 'error');
+                return;
+            }
+            
+            CONFIG.MAX_PACKAGES = maxPackages;
+            CONFIG.PACKAGE_PRICE = packagePrice;
+            
+            updateStatistics();
+            showNotification('Настройки акции сохранены!', 'success');
+        }
+        
+        function showNotification(message, type = 'success') {
+            const notification = document.getElementById('notification');
+            notification.textContent = message;
+            notification.className = `notification ${type}`;
+            notification.style.display = 'block';
+            
+            setTimeout(() => {
+                notification.style.display = 'none';
+            }, 5000);
+        }
+        
+        // ========== ИНИЦИАЛИЗАЦИЯ ==========
+        document.addEventListener('DOMContentLoaded', async function() {
+            await loadSheetsConfig();
+            
+            if (CONFIG.GOOGLE_SHEETS.SHEET_ID && CONFIG.GOOGLE_SHEETS.SCRIPT_URL) {
+                const sheetsData = await loadFromGoogleSheets();
+                if (sheetsData.length > 0) {
+                    orders = sheetsData;
+                    console.log('Загружено из Google Sheets:', orders.length, 'заказов');
+                } else {
+                    loadOrders();
+                }
+            } else {
+                loadOrders();
+            }
+            
+            initElements();
+            setupEventListeners();
+            updateDisplay();
+            updateStatistics();
+            
+            document.getElementById('adminToggle').style.display = 'none';
+            
+            console.log('🚀 Система запущена!');
+            console.log('Секретный вход: 3 клика в левом верхнем углу или Ctrl+Shift+A');
+            console.log('Пароль админ-панели:', CONFIG.ADMIN_PASSWORD);
+        });
+        
+        // ========== ГЛОБАЛЬНЫЙ ДОСТУП ==========
+        window.adminResetData = adminResetData;
+        window.adminExportData = adminExportData;
+        window.adminUseBottles = adminUseBottles;
+        window.hideAdminPanel = hideAdminPanel;
+        window.toggleSheetsConfig = toggleSheetsConfig;
+        window.saveSheetsConfig = saveSheetsConfig;
+        window.switchAdminTab = switchAdminTab;
+        window.refreshPendingOrders = refreshPendingOrders;
+        window.activateOrder = activateOrder;
+        window.activateAllPaid = activateAllPaid;
+        window.searchOrderForActivation = searchOrderForActivation;
+        window.viewOrderDetails = viewOrderDetails;
+        window.refreshClientsTable = refreshClientsTable;
+        window.exportClientsCSV = exportClientsCSV;
+        window.adminUseBottlesPrompt = adminUseBottlesPrompt;
+        window.changeAdminPassword = changeAdminPassword;
+        window.saveAuctionSettings = saveAuctionSettings;
+        window.testSheetsConnection = testSheetsConnection;
+        window.syncWithGoogleSheets = syncWithGoogleSheets;
+        window.testConnection = testConnection;
+    </script>
+</body>
+</html>
